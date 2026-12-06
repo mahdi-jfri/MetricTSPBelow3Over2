@@ -1,0 +1,14 @@
+{
+  "challenge_module": "MetricTSP.Comparator.Challenge",
+  "solution_module": "MetricTSP.Comparator.Solution",
+  "theorem_names": [
+    "MetricTSP.theorem_1_1"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

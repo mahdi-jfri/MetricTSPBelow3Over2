@@ -1,0 +1,1394 @@
+# The corrections to the paper "A (Slightly) Improved Approximation Algorithm for Metric TSP" by
+# A. R. Karlin, N. Klein and S. Oveis Gharan, arXiv:2007.01409v6, as changes to its LaTeX source.
+# This file holds only the text of the corrections, not the text of the paper: build.sh downloads
+# the source from arXiv and applies this file with apply_patch.py, which describes its format.
+# It is written by the script publish/make_paper_patch.py of the development repository.
+=== about-list-1.tex new a80a653f586ac307ed4688d4392fc751c6aa25216e2685fc49e121c97515e0a5
+@@ 1 1 0 6942
+% Items of entries 1 to 23, in the order of the text.
+\item \kindtag{fix:intro-lambda}\hyperref[fix:intro-lambda]{Algorithm~1, the accuracy of the weights $\lambda$ (Section~1.1)}: the marginal requirement is changed from two-sided $x_e(1 \pm \eps)$ with $\eps < 2^{-n}$ to one-sided $(1 + \delta)x_e$ with $\delta = 1/\poly(n)$.
+\item \kindtag{fix:thm13-runtime}\hyperref[fix:thm13-runtime]{Theorem~1.3, the running time in $\eps$}: the running time dependence on $\eps$ is corrected from $\log(1/\eps)$ to $1/\eps$ to match Theorem~5.2 of~\cite{AGMOS10}, which applies on the boundary of the spanning tree polytope.
+\item \kindtag{fix:alg1-lambda}\hyperref[fix:alg1-lambda]{Algorithm~1, the accuracy of the weights $\lambda$}: Step~3 is updated to the one-sided bound $\PP{\mu_\lambda}{e} \le (1 + \delta)x_e$ with $\delta = (107584\, n^{12} Q^4)^{-1}$ and $Q = 10^{38}$.
+\item \kindtag{fix:thm215-exists}\hyperref[fix:thm215-exists]{Theorem~2.15, the form of the extremal distributions}: the universal statement is replaced by the existence of a minimizer and a maximizer with entries in $\{0, x, 1\}$, and the index typo $p_n$ is corrected to $p_i$.
+\item \kindtag{fix:lem218-hyp}\hyperref[fix:lem218-hyp]{Lemma~2.18, the hypotheses on the distribution}: the hypotheses that $p_0, \dots, p_n$ is nonnegative with no internal zeros and $0 \le i < n$ with $p_i > 0$ (and $i \le k \le n$) are added, and the proof avoids dividing by zero.
+\item \kindtag{fix:fact220-k}\hyperref[fix:fact220-k]{Fact~2.20, the lower bound on $k$}: the hypothesis $1 \le k$ is added.
+\item \kindtag{fix:lem221-case}\hyperref[fix:lem221-case]{Lemma~2.21, the case $k < p < k + 1$}: the invalid invocation of Fact~2.20 is replaced by a direct monotonicity proof of $\prod_{i=1}^{k-1}(1-i/n)(1-p/n)^{n-p} \ge e^{-p}$ together with $n \ge k+1$.
+\item \kindtag{fix:thm11-boundary}\hyperref[fix:thm11-boundary]{Theorem~1.1, the distribution $\mu_{\lambda^*}$ on the boundary}: the distribution $\mu$ is defined as the unique maximum-entropy spanning tree distribution with marginals $x$, shown to be a limit of $\lambda$-uniform distributions (hence strongly Rayleigh), and Fact~2.8 is extended to $\mu$ by entropy maximality.
+\item \kindtag{fix:thm11-sign}\hyperref[fix:thm11-sign]{Theorem~1.1, the sign in property~(i)}: the missing minus sign in $s_e \ge -x_e \beta$ is restored.
+\item \kindtag{fix:thm11-stability}\hyperref[fix:thm11-stability]{Theorem~1.1, the stability bound of [SV19]}: the linear $O(n^4\delta)$ stability bound is replaced by the square-root bound of Theorem~10 of~\cite{SV19} with $\eps = 2(n-1)\delta$ and $\delta = (107584\, n^{12} Q^4)^{-1}$ ($Q = 10^{38}$).
+\item \kindtag{fix:thm11-const}\hyperref[fix:thm11-const]{Theorem~1.1, the final constant}: the final approximation ratio is corrected from $3/2 - 3 \cdot 10^{-36}$ to $3/2 - 2.8 \cdot 10^{-36}$ (still strictly below $3/2 - 10^{-36}$).
+\item \kindtag{fix:lem418-case1}\hyperref[fix:lem418-case1]{Lemma~4.18, the choice of $R$ and $R'$ in Case~1}: instead of assuming $R'$ is an ancestor of $R$ and then taking $A \cup R$, the proof defines $R^* \in \{R, R'\}$ as the larger cut and takes $L' \smallsetminus (A \cup R^*)$.
+\item \kindtag{fix:thm424-eta}\hyperref[fix:thm424-eta]{Theorem~4.24, the hypothesis $\eta < 1/100$}: the hypothesis $\eta < 1/100$, used in the proof, is added to the statement.
+\item \kindtag{fix:thm424-happy}\hyperref[fix:thm424-happy]{Theorem~4.24, left-happy and right-happy cuts}: the first bullet is stated separately for left-happy polygons on leftmost cuts and atoms and for right-happy polygons on rightmost cuts and atoms.
+\item \kindtag{fix:lem425-eta}\hyperref[fix:lem425-eta]{Lemma~4.25, the range of $\eta$}: the hypothesis $14\eta \le 0.05$ is added and $s(\delta(X)) \ge -(2+2\eta)\decrease$ is corrected to $-(2+14\eta)\decrease$.
+\item \kindtag{fix:thm46-sstar}\hyperref[fix:thm46-sstar]{Theorem~4.6, the sum $s^*$ and the number of groups ($s^*$ sum)}: $s^*$ is explicitly defined as the sum over Theorem~4.2, Theorem~4.24 for all non-triangle polygons, and Lemma~4.25 for all triangles.
+\item \kindtag{fix:thm46-groups}\hyperref[fix:thm46-groups]{Theorem~4.6, the sum $s^*$ and the number of groups (number of groups)}: ``4 groups'' is corrected to ``5 groups'' to match Types~1--5.
+\item \kindtag{fix:thm46-root}\hyperref[fix:thm46-root]{Theorem~4.6, the root cut in Type~2}: Type~2 handles the root cut $V \smallsetminus \{u_0, v_0\}$ separately, noting that $\delta(V \smallsetminus \{u_0, v_0\})_T = 2$ with probability $1$ and so is never odd.
+\item \kindtag{fix:claim52-cond}\hyperref[fix:claim52-cond]{Claim~5.2, conditioning on the counts}: the induction tracks the projected conditional measure $\nu_k = (\mu \mid \cE_k)_{U_k}$ via projection and full-set truncation, avoiding subset-count conditioning that breaks the SR property.
+\item \kindtag{fix:lem53-homog}\hyperref[fix:lem53-homog]{Lemma~5.3, the homogeneity hypothesis}: the hypothesis that $\mu$ is $d$-homogeneous is replaced by support on sets of size at most $d$.
+\item \kindtag{fix:cor55-pos}\hyperref[fix:cor55-pos]{Corollary~5.5, the hypothesis $\P{A + B = n_A + n_B} > 0$}: the hypotheses $\P{A + B = n_A + n_B} > 0$, $k_A \le n_A$, $k_B \le n_B$, and $\eps_1, \eps_2 \ge 0$ are added.
+\item \kindtag{fix:lem57-range}\hyperref[fix:lem57-range]{Proposition~5.6, the lower bound on cuts (Lemma~5.7)}: Lemma~5.7 is extended to $100\eps < \alpha < 0.005$ (with $A' \subseteq A$) and a companion $0.02\alpha^3$ bound is proved for $100\eps < \alpha \le 1$ and $\eps \le 0.001$.
+\item \kindtag{fix:prop56-l1}\hyperref[fix:prop56-l1]{Proposition~5.6, the bound on the marginals}: the missing normalization term $\sum_{e\in A} x_e - 1 \le \eps$ is kept in the $\ell_1$ marginal bound, which still yields at most $\zeta$.
+\item \kindtag{fix:prop56-cut}\hyperref[fix:prop56-cut]{Proposition~5.6, the lower bound on cuts}: the min-cut proof splits on $\alpha < 0.005$ and $0.005 \le \alpha \le 1$, using both bounds of Lemma~5.7 to verify the same choice of $\beta$.
+\item \kindtag{fix:cor59-ii}\hyperref[fix:cor59-ii]{Corollary~5.9~(ii), the sets $F$ and the error}: part~(ii) adds the condition $F \cap A = \emptyset$ or $F \cap B = \emptyset$ and corrects the $\ell_1$ marginal error bound to $\eps_M + \frac{3}{2}\eps_\eta + x(F \cap C)$ (and $2\eps_M + \frac{3}{2}\eps_\eta + x(F \cap C)$ for arbitrary $F \subseteq \delta(S)$).
+\item \kindtag{fix:cor59-ii-proof}\hyperref[fix:cor59-ii-proof]{Corollary~5.9~(ii), the sets $F$ and the error (proof)}: the proof bounds the $\ell_1$ marginal shift via the triangle inequality across $\mu \to \mu_1 \to \nu \to (\nu \mid \cE_{A,B})$ and updates the $q_{G/S}$ interval for part~(iii).
+\item \kindtag{fix:cor510-exp}\hyperref[fix:cor510-exp]{Corollary~5.10, the bound $2(q - 1) \ge 1.999$}: the loose rounding $2 \pm 0.001$ is tightened to $2 \pm 0.00026$, giving $2(q - 1) \ge 1.99948$ and preserving the $0.5678$ bound.
+
+=== about-list-2.tex new e1924cc9c688e9e0e1e1f8e8e1d0770ea3e8d615eee54ad27cb0eb7c5ab49a0e
+@@ 1 1 0 9959
+% Items of entries 24 to 53, in the order of the text.
+\item \kindtag{fix:lem516-largek}\hyperref[fix:lem516-largek]{Lemma~5.16, large $k$ and the use of Lemma~2.22}: the parameter $k \ge 9$ is replaced by $9$ at the start of the proof so that $(2k-1)e^{-(2k-1)\eps_{1/2}} \ge 2k-2$ holds in Case~2.
+\item \kindtag{fix:lem516-lem222}\hyperref[fix:lem516-lem222]{Lemma~5.16, large $k$ and the use of Lemma~2.22 (Case~1)}: the lower bound $\PP{\nu}{X\ge 1},\PP{\nu}{Y\ge 1} \ge 1-e^{-0.5}$ is proved directly from $1-t\le e^{-t}$ rather than citing Lemma~2.22, which requires $k=\lceil p\rceil$.
+\item \kindtag{fix:eq25}\hyperref[fix:eq25]{Equation~(25), the upper bound on $x(A)$ and $x(B)$}: the upper bound on $x(A)$ and $x(B)$ is relaxed from $1+\eps_\eta$ to $1+\eps_{1/1}+\eps_\eta$, and the joint bounds $x(A)+x(C), x(B)+x(C) \le 1+\eps_{1/1}+\eps_\eta$ are added.
+\item \kindtag{fix:lem523-eps12}\hyperref[fix:lem523-eps12]{Lemma~5.23, the bound on $\eps_{1/2}$}: the hypothesis $\eps_{1/2} \le 0.0005$ is added so that Lemma~2.27's strict bound $|\PP{\nu}{\bbe_T}-1/2| < 1/1000$ holds after tree conditioning.
+\item \kindtag{fix:lem527-hyp}\hyperref[fix:lem527-hyp]{Lemma~5.27, the hypotheses on $p$ and on $u$, $v$, $w$}: the threshold bound $p \le 0.005\eps_{1/2}^2$ and the pairwise distinctness of $u,v,w \in \cA(S)$ for a degree cut $S$ are added to the statement.
+\item \kindtag{fix:thm528-hyp}\hyperref[fix:thm528-hyp]{Theorem~5.28, the hypotheses on $p$ and on $S$}: the cut $S$ is restricted to degree cuts and the reversed inequality $p \ge 0.005\eps_{1/2}^2$ is corrected to $p \le 0.005\eps_{1/2}^2$.
+\item \kindtag{fix:lem62-degree}\hyperref[fix:lem62-degree]{Lemma~6.2, polygon cuts}: the cut $S \in \cH$ is restricted to degree cuts, ruling out 2-child triangle polygon cuts.
+\item \kindtag{fix:lem62-hyp}\hyperref[fix:lem62-hyp]{Lemma~6.2, the hypotheses on the constants and on $m$}: the bounds $0 \le \eps_{1/2}$ and $\eps_\eta \le \eps_{1/2}^2$ and the condition $m_{\bbe,u}, m_{\bbe,v} \ge 0$ (with $m_{\bbe,u}=0$ on bad bundles) are added to the statement.
+\item \kindtag{fix:lem62-epsf}\hyperref[fix:lem62-epsf]{Lemma~6.2, the case $x(\delta^\uparrow(u)) = \eps_F$}: the condition in $Z_u$ is made strict ($x(\delta^\uparrow(u)) < \eps_F$) so that $F_u=1-\eps_B$ and $Z_u=2$ cannot both trigger at $x(\delta^\uparrow(u)) = \eps_F$.
+\item \kindtag{fix:lem62-epsb}\hyperref[fix:lem62-epsb]{Lemma~6.2, large $\eps_B$}: the proof reduces to $\eps_B = 21\eps_{1/2}$ before building the flow network, avoiding division by zero at $\eps_B=1$ and negative or mismatched capacities for large $\eps_B$.
+\item \kindtag{fix:lem62-ax-empty}\hyperref[fix:lem62-ax-empty]{Lemma~6.2, cuts with $A_X = \emptyset$}: the min-cut analysis splits on $A_X = \emptyset$ rather than $A = \{s\}$ (and handles $W = \emptyset$), ensuring $W \subsetneq \cA(S)$ is nonempty before applying Lemma~6.3.
+\item \kindtag{fix:sec7-r}\hyperref[fix:sec7-r]{Section~7, the definitions of $r$ and $s$ ($r_e$)}: the second case of $r_e$ is restricted to good top edge bundles and a third case $r_e=0$ otherwise is added.
+\item \kindtag{fix:sec7-ieu}\hyperref[fix:sec7-ieu]{Section~7, the definition of $I_{\bbe,u}$ when $x(\delta^\uparrow(u)) = 0$}: $I_{\bbe,u}$ is defined to be $0$ whenever $x(\delta^\uparrow(u))=0$, avoiding $0/0$ in the ratio.
+\item \kindtag{fix:sec7-s}\hyperref[fix:sec7-s]{Section~7, the definitions of $r$ and $s$ ($s_e$)}: the undefined set $E'$ in the definition of $s_e$ is corrected to $E_g$, with $s_e=0$ for $e\notin E_g$.
+\item \kindtag{fix:lem72-epseta}\hyperref[fix:lem72-epseta]{Lemmas~7.2 and~7.6, the bound on $\eps_\eta$}: in Lemma~7.2, $\eps_{1/1} \le \eps_{1/2}/12$ and $\eps_\eta \le \eps_{1/1}/100$ are tightened to $\eps_{1/1} = \eps_{1/2}/12$ and $\eps_\eta \le \eps_{1/2}^2$ so that Lemma~7.6's proof goes through.
+\item \kindtag{fix:lem73-epsf}\hyperref[fix:lem73-epsf]{Lemmas~7.2, 7.3 and~7.6, the case $x(\delta^\uparrow(u)) = \eps_F$}: the boundary $x(\delta^\uparrow(u)) = \eps_F$ is moved into Lemma~7.3 (changing $>$ to $\ge$ in Lemmas~7.2 and~7.3, and $\le$ to $<$ in Lemmas~7.2 and~7.6).
+\item \kindtag{fix:lem73-root}\hyperref[fix:lem73-root]{Lemma~7.3, edges at $u_0$ and $v_0$}: edges in $\delta^{\ge m} = \delta(u)\cap\delta(\{u_0,v_0\})$ at the root $S_m = V \smallsetminus \{u_0,v_0\}$ are placed in $\delta^\uparrow_\text{bad}(u)$, $x(\delta^\uparrow_\text{bad}(u)) \ge 0.006$ is checked first to force $j < m$, and $\delta^{\ge m+1} := \emptyset$.
+\item \kindtag{fix:lem73-2epseta}\hyperref[fix:lem73-2epseta]{Lemma~7.3, the term $2\eps_\eta$ and the case $x(\delta^\uparrow(u)) = 1-\eps_F$ (Case~1b)}: the error term $\eps_{1/1}^2$ in Case~1b is corrected to $\max\{2\eps_\eta,\eps_{1/1}^2\}$ to match Claim~7.5.
+\item \kindtag{fix:lem73-1mepsf}\hyperref[fix:lem73-1mepsf]{Lemma~7.3, the term $2\eps_\eta$ and the case $x(\delta^\uparrow(u)) = 1-\eps_F$ (Case~3)}: Case~3 is widened from open $(\eps_F,1-\eps_F)$ to closed $[\eps_F,1-\eps_F]$ so that $x(\delta^\uparrow(u))=1-\eps_F$ is covered.
+\item \kindtag{fix:lem76-epseta}\hyperref[fix:lem76-epseta]{Lemmas~7.2 and~7.6, the bound on $\eps_\eta$ (Lemma~7.6)}: the hypotheses of Lemma~7.6 are aligned to $\eps_{1/1} = \eps_{1/2}/12$, $\eps_\eta \le \eps_{1/2}^2$, and $\eps_F = 1/10$.
+\item \kindtag{fix:lem76-case1}\hyperref[fix:lem76-case1]{Lemma~7.6, the bound in Case~1}: the false intermediate step $m_{\bbe,v} \ge x_\bbe-\eps_F-4\eps_B \ge (1-1.2\eps_F)x_\bbe$ is replaced by the exact lower bound from the preceding display.
+\item \kindtag{fix:lem77-root}\hyperref[fix:lem77-root]{Lemma~7.7, a root that is a polygon cut}: the case where $S = V \smallsetminus \{u_0,v_0\}$ is handled first, yielding $I_S = 0$ identically since all edges in $\delta(\{u_0,v_0\})$ are bad.
+\item \kindtag{fix:lem78-case3}\hyperref[fix:lem78-case3]{Lemma~7.8, the two partitions in Case~3}: the degree partitioning $(A',B',C')$ from Theorem~5.28 is distinguished from the polygon partitioning $(A,B,C)$ via Remark~5.20, giving $x_{\bbe(A)},x_{\bbf(B)} \ge \frac12 - 2\eps_{1/2} - 2\eps_{1/1} - \eps_\eta$ and closing Case~3 with the same $1/4 - 6\eps_{1/2}$ bound.
+\item \kindtag{fix:lem710-prod}\hyperref[fix:lem710-prod]{Lemma~7.10, products of lower bounds}: each probability lower bound is truncated at $0$ and combined via $\max\{u-c,0\}\max\{v-d,0\} \ge uv - cv - du$, avoiding multiplication by negative lower bounds.
+\item \kindtag{fix:lem711-lem222}\hyperref[fix:lem711-lem222]{Lemma~7.11, the uses of Lemma~2.22 and Corollary~2.24 (Lemma~2.22)}: the lower bound $1-e^{-1+2\eps_\eta}$ on $\PP{\nu}{A^\rightarrow_T\ge 1}$ and $\PP{\nu}{B^\rightarrow_T\ge 1}$ is proved directly from $1-t\le e^{-t}$ rather than Lemma~2.22.
+\item \kindtag{fix:lem711-cor224}\hyperref[fix:lem711-cor224]{Lemma~7.11, the uses of Lemma~2.22 and Corollary~2.24 (Corollary~2.24)}: the misapplied citation to Corollary~2.24 under the conditioned measure $\nu$ is replaced by a direct expectation and negative-association argument.
+\item \kindtag{fix:lem521-markov}\hyperref[fix:lem521-markov]{Lemma~5.21, the constant from Markov's inequality}: the shifted Markov lower bound on $\PP{\nu}{A_T+B_T\le 2}$ and $\PP{\nu}{V_T\le 2}$ is corrected from $0.5$ to $0.495$ (and $\eps$ from $0.195$ to $0.193$), preserving the $0.13$ bound.
+\item \kindtag{fix:lem522-markov}\hyperref[fix:lem522-markov]{Lemma~5.22, the bound from Markov's inequality}: the invalid Markov bound on $\PP{\nu}{B_T+V_T\le 2}$ and the loose bound on $\PP{\nu}{A_T+B_T+V_T=3}$ are replaced by applications of Theorem~2.15 (giving $1.74\eps_{1/2}$ for both), which establishes the stated $0.006\eps_{1/2}^2$ constant.
+\item \kindtag{fix:lema1-ct0}\hyperref[fix:lema1-ct0]{Lemma~A.1, the term $\P{C_T \ge 1}$}: both occurrences of $-\P{C_T=0}$ in the union-bound steps are corrected to $-\P{C_T\ge 1}$.
+\item \kindtag{fix:lema1-cond}\hyperref[fix:lema1-cond]{Lemma~A.1, the conditional bound on $A_T$}: the impossible bound $\ge 3.02$ is replaced by an asymmetric application of Lemma~5.4 and log-concavity using Theorem~2.15 for $\PP{\nu}{A_T\le 1} \ge 0.434$, giving $\PP{\nu}{A_T=1\mid A_T+B_T=2,V_T=1} \ge 0.47\eps_{1/2}$.
+\item \kindtag{fix:eq25-lem523}\hyperref[fix:eq25-lem523]{Equation~(25), the upper bound on $x(A)$ and $x(B)$ (Lemma~5.23)}: the bound on $x(A_{-\bbe-\bbf})$ is updated to $4\eps_{1/2}+\eps_{1/1}+\eps_\eta$ (raising $8.2\eps_{1/2}$ to $8.35\eps_{1/2}$ and $1.91$ to $1.915$) using the corrected Equation~(25).
+\item \kindtag{fix:lem523-lem221}\hyperref[fix:lem523-lem221]{Lemma~5.23, the use of Lemma~2.21}: the citation to Lemma~2.21 (which gives $<0.0083 < 0.01$) is replaced by Theorem~2.15, which yields $>0.04 \ge 0.01$.
+\item \kindtag{fix:lem524-ct0}\hyperref[fix:lem524-ct0]{Lemma~5.24, a sign and the order of conditioning}: the conditioning order is fixed to $u,v$ trees, then $C_T=0$, then $u\cup v$ a tree, $-\P{C_T=0}$ is corrected to $-\P{C_T\ge 1}$, and $\eps_{1/1}<12\eps_{1/2}$ is corrected to $12\eps_{1/1}\le\eps_{1/2}$.
+\item \kindtag{fix:lem527-largez}\hyperref[fix:lem527-largez]{Lemma~5.27, the case of large $Z_T$}: the omitted proof for $\E{Z_T\mid u,v,w\text{ trees}} \ge 1-3\eps$ is supplied via tree conditioning on $u\cup w$ and $u\cup v$ (which forces $\bbf_T=0$) and Corollary~2.19 at $k=1$.
+\item \kindtag{fix:lem527-sr}\hyperref[fix:lem527-sr]{Lemma~5.27, the strongly Rayleigh property of the conditioned measure}: the false claim that arbitrary upward/downward conditionings preserve the strongly Rayleigh property is replaced by closure under tree conditioning and edge deletion.
+\item \kindtag{fix:lem527-b0}\hyperref[fix:lem527-b0]{Lemma~5.27, the bound on $\P{(B\smallsetminus \bbf)_T = 0 \mid \cE}$}: tracking intermediate conditioning probabilities tightens $\P{\cE} \ge 0.24$ and $\E{(B_{-\bbf})_T\mid\cE} \le 0.57$ (giving $\P{(B_{-\bbf})_T=0\mid\cE} \ge 0.43$ by Markov), and an unconditional union bound replaces the double-divided union bound.
+
+=== about-list.tex new f7d5533cebd8e3e14707d695622afbf87a7c68b554a54c752c73129f7accf621
+@@ 1 1 0 185
+% Items of the list of corrections, in the order of the text.
+% Entries 1 to 23 are in about-list-1.tex, entries 24 to 53 in about-list-2.tex.
+\input{about-list-1}
+\input{about-list-2}
+
+=== about.tex new b9723290b87b3dab04054933c3ddb6e4295093d758675eb69a572b437b1d7171
+@@ 1 1 0 2283
+\section*{About this copy}
+
+This is a corrected copy of the paper above, \href{https://arxiv.org/abs/2007.01409v6}{arXiv:2007.01409v6},
+made from its source. The paper is by A.~R.~Karlin, N.~Klein and S.~Oveis~Gharan. The text is the
+paper's, except where it is marked below.
+
+The corrections come from a formalization of the paper in the Lean proof assistant, in which
+Theorem~1.1 is proved. Its repository is
+\href{https://github.com/mahdi-jfri/MetricTSPBelow3Over2}{\nolinkurl{github.com/mahdi-jfri/MetricTSPBelow3Over2}}.
+Where the formalization found that a statement or a step of a proof is wrong as written, this copy
+corrects it in place. Where the paper leaves a step out, this copy adds it. Text
+\del{struck through in red} is removed and text \fix{in blue} is inserted. Each change has a note,
+marked \textcolor{fixcolor}{\sffamily F1}, \textcolor{fixcolor}{\sffamily F2}, \dots, that gives the
+reason. Each mark links to its note. A later place that makes the same change again carries the
+mark of the first place, which links back to it. The file
+\href{https://github.com/mahdi-jfri/MetricTSPBelow3Over2/blob/master/corrections/paper.md}{corrections/paper.md}
+of the formalization describes each correction in full.
+
+Each note, and each item in the list below, begins with the kind of the change. A
+\kindname{misprint} is a wrong symbol, constant, index or word, or a slip in a computation, where
+the context shows the intended text and the argument does not change. A \kindname{statement} is a
+lemma, claim, theorem or equation that is false as written, or that leaves out a hypothesis it
+needs or a property that later proofs use. An
+\kindname{algorithm} is a step of an algorithm that fails as written. The results about the
+algorithm hold for the corrected step. A \kindname{degenerate} is a statement or a step of a proof
+that fails only in a corner case, such as the root of the hierarchy. A \kindname{gap} is a step of
+a proof that does not follow as written. A \kindname{missing} is a step that the paper leaves
+out and that this copy adds.
+
+The corrections, in the order of the text:
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[]\vspace{-1.6\baselineskip}% an empty first item, so that the list is never empty
+\input{about-list}
+\end{enumerate}
+\clearpage
+
+=== fixes.tex new be0acf3f2704b158cf5233b882ee9133aad77f988083e4f170bc201076397ce5
+@@ 1 1 0 4282
+%% Macros of the corrected copy (as in the corrected copies of arXiv:2410.05240v3 and arXiv:2510.12619v2).
+%% ulem gives \sout for removed text; normalem keeps \emph as italics.
+\usepackage[normalem]{ulem}
+\usepackage{cancel}
+\definecolor{fixcolor}{rgb}{0.0,0.25,0.75}
+\definecolor{delcolor}{rgb}{0.8,0.0,0.0}
+%% inserted text (works in text and in math)
+\newcommand{\fix}[1]{{\color{fixcolor}#1}}
+%% removed text, struck through (text mode; inline math inside is allowed)
+\newcommand{\del}[1]{\textcolor{delcolor}{\sout{#1}}}
+%% removed math, struck through (math mode)
+\newcommand{\delm}[1]{\textcolor{delcolor}{\cancel{#1}}}
+%% Notes on the corrections. Each note is marked F1, F2, ... with a counter of its own, so the
+%% paper's footnotes keep their numbers. The note prints the reason at the foot of the page.
+%% \fixnote{key}{reason}: a mark and its note. The key is a label placed at the mark, so that
+%%   the list of corrections can link to it with \hyperref[key]{...}.
+%% Inside a display, an algorithm or a box, where a footnote cannot be set: \fixmark{key} at the
+%%   place, and \fixnotetext{reason} after the display.
+%% Each mark links to its note.
+%% \fixref{key}: the mark of an earlier change, at a later place that applies the same change. It
+%%   links to the earlier mark and adds no note.
+%% Each change has one of six kinds, set in kinds.tex by \fixkind{key}{kind}, where kind is
+%% misprint, statement, algorithm, degenerate, gap or missing.
+\makeatletter
+\newcounter{fixfn}
+\newcommand{\fix@anchor}[1]{%
+  \ifmmode\hbox{\hyper@anchorstart{#1}\hyper@anchorend}%
+  \else\Hy@raisedlink{\hyper@anchorstart{#1}\hyper@anchorend}\fi
+  \protected@write\@auxout{}{\string\newlabel{#1}{{F\arabic{fixfn}}{\thepage}{}{#1}{}}}}
+\definecolor{kind@misprint}{rgb}{0.42,0.42,0.42}
+\definecolor{kind@statement}{rgb}{0.60,0.00,0.60}
+\definecolor{kind@algorithm}{rgb}{0.55,0.27,0.07}
+\definecolor{kind@degenerate}{rgb}{0.85,0.42,0.00}
+\definecolor{kind@gap}{rgb}{0.00,0.50,0.50}
+\definecolor{kind@missing}{rgb}{0.10,0.50,0.10}
+\def\kind@name@misprint{Misprint}
+\def\kind@name@statement{Statement mistake}
+\def\kind@name@algorithm{Algorithm mistake}
+\def\kind@name@degenerate{Degenerate case}
+\def\kind@name@gap{Proof gap}
+\def\kind@name@missing{Missing proof}
+\def\kind@lname@misprint{misprint}
+\def\kind@lname@statement{statement mistake}
+\def\kind@lname@algorithm{algorithm mistake}
+\def\kind@lname@degenerate{degenerate case}
+\def\kind@lname@gap{proof gap}
+\def\kind@lname@missing{missing proof}
+\newcommand{\fixkind}[2]{\expandafter\gdef\csname fixkind@#1\endcsname{#2}}
+\newcommand{\fix@kindof}[1]{%
+  \ifcsname fixkind@#1\endcsname\csname fixkind@#1\endcsname\else fix\fi}
+\newcommand{\fix@checkkind}[1]{%
+  \ifcsname fixkind@#1\endcsname\else\typeout{FIXKIND MISSING: #1}\fi}
+\definecolor{kind@fix}{rgb}{0.0,0.25,0.75}
+\def\kind@name@fix{}
+\def\kind@lname@fix{}
+%% \kindname{kind}: the name of a kind in its colour, in lower case, for running text.
+\newcommand{\kindname}[1]{\textcolor{kind@#1}{\textbf{\csname kind@lname@#1\endcsname}}}
+%% \kindtag{key}: the name of the kind of key, in its colour, for the list of corrections.
+\newcommand{\kindtag}[1]{\fix@checkkind{#1}%
+  \edef\fix@k{\fix@kindof{#1}}%
+  \ifx\fix@k\fix@fixword\else
+  \textcolor{kind@\fix@k}{\textbf{\sffamily\csname kind@name@\fix@k\endcsname.}}\ \fi}
+\newcommand{\fixmark}[1]{\stepcounter{fixfn}\fix@anchor{#1}\fix@checkkind{#1}%
+  \xdef\fix@lastkind{\fix@kindof{#1}}\xdef\fix@lastkey{#1}%
+  \textsuperscript{\hyperlink{#1:note}{\textcolor{kind@\fix@lastkind}{\sffamily F\arabic{fixfn}}}}}
+\newcommand{\fixnotetext}[1]{%
+  \begingroup\renewcommand{\thefootnote}{\textcolor{kind@\fix@lastkind}{\sffamily F\arabic{fixfn}}}%
+  \footnotetext[\value{fixfn}]{\Hy@raisedlink{\hyper@anchorstart{\fix@lastkey:note}\hyper@anchorend}%
+    \ifx\fix@lastkind\fix@fixword\else
+    \textcolor{kind@\fix@lastkind}{\textbf{\sffamily\csname kind@name@\fix@lastkind\endcsname.}}\ \fi
+    \textcolor{fixcolor}{#1}}%
+  \endgroup}
+\def\fix@fixword{fix}
+\def\fix@lastkind{fix}
+\def\fix@lastkey{}
+\newcommand{\fixref}[1]{\fix@checkkind{#1}%
+  \edef\fix@k{\fix@kindof{#1}}%
+  \textsuperscript{\hyperref[#1]{\textcolor{kind@\fix@k}{\sffamily\ref*{#1}}}}}
+\newcommand{\fixnote}[2]{\fixmark{#1}\fixnotetext{#2}}
+\makeatother
+
+=== gurvits.tex 65b9b6cf5d9aee4dfcd75889caadd14b840b4fe73740580ea6022e797c057cd1 a8d827862088d48d6f859b6f67dbc1cbf0b4e9e4eae64b75d0f03fcb5f3dcea7
+@@ 53 1 0 326
+\fix{If $\eps = 0$, the claim and \cref{lem:427gen} hold trivially, so assume $\eps > 0$. Let $F_1, \dots, F_m \subseteq [n]$ be the $m$ disjoint sets for $A_1, \dots, A_m$. For $2 \le k \le m$, define $U_k := \bigcup_{i=1}^k F_i$, $N_k := \sum_{i=1}^k n_i$, and let $\cE_k$ be the event $A_{k+1}=n_{k+1},\dots,A_m=n_m,\cE$. }
+@@ 53 13 0 15
+\fix{downward }
+@@ 53 22 0 249
+ \fix{on $k = m, \dots, 2$ that $\P{\cE_k} > 0$, that the projected conditional measure $\nu_k := (\mu \mid \cE_k)_{U_k}$ is an SR distribution supported on subsets of $U_k$ of size $N_k$, and that the claimed bounds hold for all $S \subsetneq [k]$}
+@@ 53 23 2 1
+
+
+@@ 54 8 0 5
+\del{
+@@ 54 15 0 1
+}
+@@ 54 24 0 452
+\fix{, let $\sigma_m := \mu_{U_m}$ be the projection of $\mu$ onto $U_m$, which is SR and supported on subsets of $U_m$ of size at most $|U_m|$. Since $\PP{\sigma_m}{|T| \ge N_m}, \PP{\sigma_m}{|T| \le N_m} \ge \eps > 0$ by the assumption for $S = [m]$, \cref{lem:logconcavity} gives $\P{\cE} = \PP{\sigma_m}{|T| = N_m} > 0$. The measure $\nu_m$ is the full-set truncation of $\sigma_m$ to size $N_m$, hence SR and supported on sets of size $N_m$, and}
+@@ 54 45 0 5
+\del{
+@@ 54 50 0 1
+}
+@@ 54 53 0 10
+\fix{the }
+@@ 54 103 0 28
+ \fix{applied to $\sigma_m$}
+@@ 55 27 0 107
+ \fix{(together with $\P{\cE_{k+1}} > 0$ and $\nu_{k+1}$ being SR and supported on sets of size $N_{k+1}$)}
+@@ 68 154 0 88
+\fix{, since every set in the support of $\nu_{k+1}$ has size $N_{k+1} = N_k + n_{k+1}$}
+@@ 69 2 0 249
+\fix{Let $\sigma_k := (\nu_{k+1})_{U_k}$ be the projection of $\nu_{k+1}$ onto $U_k$. Then $\sigma_k$ is SR, is supported on sets of size at most $N_{k+1}$, and agrees with $\mu \mid \cE_{k+1}$ on every event depending only on $U_k$. Applying }\del{
+@@ 69 5 0 1
+}
+@@ 69 28 1 5
+\fix{
+@@ 69 30 0 64
+to $\sigma_k$ (with $d = N_{k+1}$ and $N_k \le N_{k+1}$) gives }
+@@ 69 57 0 33
+\fix{ = \PP{\sigma_k}{|T| = N_k}}
+@@ 69 60 0 205
+\fix{, so $\P{\cE_k} = \P{\cE_{k+1}}\PP{\sigma_k}{|T| = N_k} > 0$, and $\nu_k = (\mu \mid \cE_k)_{U_k}$ is the full-set truncation of $\sigma_k$ to size $N_k$, hence SR and supported on sets of size $N_k$}
+@@ 70 32 0 28
+ \fix{applied to $\sigma_k$}
+@@ 72 12 2 1061
+ \fix{Furthermore, projecting the SR measure $\nu_k$ onto $F_k$ yields an SR distribution supported on sets of size at most $N_k = n_1 + \dots + n_k$ matching the law of $A_k$ given $\cE_k$, which justifies applying \cref{lem:logconcavity} to obtain \eqref{eq:XAkkp1Am}.}\fixnote{fix:claim52-cond}{Conditioning an SR distribution on a subset count $|S \cap F| = c$ does not preserve the SR property in general (as noted in \cref{sec:SRdistns}), so \cref{lem:logconcavity} and \cref{lem:updowntruncation} cannot be applied directly to $\mu \mid \cE_{k+1}$. For example, the $2$-homogeneous SR distribution with generating polynomial $\frac{1}{4}(x+z)(y+w)$ on $\{1,2,3,4\}$, conditioned on $|S \cap \{1,2\}| = 1$, has generating polynomial $\frac{1}{2}(xw+yz)$, which vanishes at $(e^{i\pi/4}, e^{i3\pi/4}, e^{i3\pi/4}, e^{i\pi/4})$ in the open upper half-plane. Tracking the projected measure $\nu_k = (\mu \mid \cE_k)_{U_k}$ uses only projection and full-set truncation, both of which preserve SR, and also establishes $\P{\cE} > 0$ in the base case $k = m$.}
+
+@@ 79 36 0 5
+\del{
+@@ 79 37 0 113
+ $d$-homogeneous}\fix{an} SR distribution \fix{supported on sets of size at most $d$}.\fixnote{fix:lem53-homog}{A
+@@ 79 57 0 12
+probability 
+@@ 79 69 0 157
+ satisfies $|S| = d$ with probability $1$ (evaluating $g_\mu(\lambda \bone) = \lambda^d g_\mu(\bone) = \lambda^d$ gives $\P{|S| = i} = 0$ for all $i \neq d$)
+@@ 79 70 0 426
+ As stated, the lemma is therefore vacuous for $k < d$ when $\eps > 0$, trivial for $k = d$, and inapplicable to the non-homogeneous projections in \cref{lem:427gen}, \cref{claim:eps-to-the-2^m}, and \cref{lem:SRA=nA}. Replacing $d$-homogeneity by support on sets of size at most $d$ makes the lemma apply to all three sites while leaving its proof unchanged, since $g_\mu(t, \dots, t)$ has degree at most $d$ and real roots.}
+@@ 144 247 0 77
+\fix{, and let $n_A \ge k_A$ and $n_B \ge k_B$ satisfy $\P{A+B=n_A+n_B} > 0$}
+@@ 144 337 0 22
+ \fix{for some $\eps_1
+@@ 144 338 0 540
+ \eps_2 \ge 0$},\fixnote{fix:cor55-pos}{Without $\P{A+B=n_A+n_B} > 0$, the conditional probability is undefined: for $\mu$ uniform on $\{\{0\},\{1\}\}$ (a $1$-homogeneous SR distribution) with $F_A = \{0\}$, $F_B = \{1\}$, $k_A = k_B = 0$, $n_A = n_B = 1$, $\eps_1 = 1/2$, and $\eps_2 = 1$, all stated hypotheses hold while $\P{A+B=2} = 0$. The bounds $k_A \le n_A$, $k_B \le n_B$, and $\eps_1, \eps_2 \ge 0$ are likewise needed so $n'_A, n'_B, \eps \ge 0$. Every application of \cref{lem:SRA=nA} in the paper establishes these hypotheses.}
+=== introduction.tex 1148721d4c918603bd483432d9d7b96cef4d83c22b9d8c09c44b1ba3b881d091 c7ed2e5249119895c81755e909e632a2bb5adb629e3dde10566b11f2ee9629d7
+@@ 49 90 0 6
+\delm{
+@@ 49 104 0 25
+}\fix{\leq (1+\delta)x_e}
+@@ 49 111 0 5
+\del{
+@@ 49 129 0 73
+}\fix{a sufficiently small $\delta = 1/\poly(n)$ (chosen in Algorithm~1)}
+@@ 49 130 0 976
+\fixnote{fix:intro-lambda}{The printed requirement $\PP{\mu_\lambda}{e\in T} = x_e(1 \pm 2^{-n})$ fails on three counts. First, \cref{thm:maxentropycomp} guarantees only the one-sided bound $\PP{\mu_\lambda}{e\in T} \le (1 + \delta)x_e$, which does not imply the lower bound (on $K_3$ with $x = (\frac{99}{100}, \frac{99}{100}, \frac{1}{50})$ and $\delta = \frac{1}{100}$, the weights $\lambda = (9998, 9998, 1)$ give marginals $(\frac{9999}{10000}, \frac{9999}{10000}, \frac{1}{5000})$, so the third marginal is $0.01 x_3 < (1 - \delta)x_3$). Second, $2^{-n}$ is too large for small $n$: even the tree-cost error $2^{-n}$ exceeds the entire matching gain $\eps_P \beta / 6 \approx 3.025 \cdot 10^{-36}$ for all $n \le 117$ (and fails the stability bound for $n \le 290$). Third, setting $\delta = 2^{-n}$ makes \cref{thm:maxentropycomp} take exponential time (see note~\ref{fix:thm13-runtime}). Using the one-sided bound with $\delta = 1/\poly(n)$ resolves all three issues.}
+@@ 61 65 0 253
+delm{\log(1/\eps)}\fix{1/\eps}$.\fixnote{fix:thm13-runtime}{Theorem~5.2 of~\cite{AGMOS10} applies to any point $z$ in the spanning tree polytope (including its boundary) and runs in time polynomial in $n$, $-\log \min_{e\in E} z_e$, and $1/\eps$, not $\
+@@ 61 78 0 578
+ The $\log(1/\eps)$ bound comes from~\cite[Theorem~8.2]{AGMOS10}, which additionally requires $z$ to lie in the relative interior of the spanning tree polytope and $e^{-n^2/2} < \eps \le 1/4$. In Algorithm~1, splitting a vertex into $u_0$ and $v_0$ gives $x(E(V \smallsetminus \{u_0\})) = |V \smallsetminus \{u_0\}| - 1$, so $x$ always lies on the boundary and~\cite[Theorem~8.2]{AGMOS10} does not apply. With the $1/\eps$ runtime of~\cite[Theorem~5.2]{AGMOS10}, Algorithm~1 still runs in polynomial time once Step~3 uses $\delta = 1/\poly(n)$ (see note~\ref{fix:alg1-lambda}).}
+@@ 69 97 0 6
+\delm{
+@@ 69 114 0 25
+}\fix{\leq (1+\delta)x_e}
+@@ 69 115 0 94
+ \fix{with $\delta = \bigl(107584\, n^{12} Q^4\bigr)^{-1}$, where $n = |V|$ and $Q = 10^{38}$}
+@@ 69 116 0 25
+\fixmark{fix:alg1-lambda}
+@@ 77 1 0 470
+\fixnotetext{See note~\ref{fix:intro-lambda}. Step~3 is updated to the one-sided bound $\PP{\mu_\lambda}{e} \le (1 + \delta)x_e$ with $\delta = (107584\, n^{12} Q^4)^{-1}$ ($Q = 10^{38}$). Because $1/\delta$ is polynomial in $n$, \cref{thm:maxentropycomp} computes $\lambda$ in polynomial time, and in the proof of \cref{thm:main} this accuracy gives $\norm{\mu - \mu_\lambda}_1 \le 1/Q \le \eps_P \beta / 100$ for every $n \ge 3$ (see note~\ref{fix:thm11-stability}).}
+
+=== kinds-1.tex new a83cd8b032d880d946a5bf57415f5d375b4166986a7a78359cf13834428e079f
+@@ 1 1 0 996
+% The kinds of entries 1 to 23, in the order of the text.
+\fixkind{fix:intro-lambda}{algorithm}
+\fixkind{fix:thm13-runtime}{gap}
+\fixkind{fix:alg1-lambda}{algorithm}
+\fixkind{fix:thm215-exists}{statement}
+\fixkind{fix:lem218-hyp}{statement}
+\fixkind{fix:fact220-k}{statement}
+\fixkind{fix:lem221-case}{gap}
+\fixkind{fix:thm11-boundary}{gap}
+\fixkind{fix:thm11-sign}{misprint}
+\fixkind{fix:thm11-stability}{gap}
+\fixkind{fix:thm11-const}{misprint}
+\fixkind{fix:lem418-case1}{gap}
+\fixkind{fix:thm424-eta}{statement}
+\fixkind{fix:thm424-happy}{statement}
+\fixkind{fix:lem425-eta}{gap}
+\fixkind{fix:thm46-sstar}{misprint}
+\fixkind{fix:thm46-groups}{misprint}
+\fixkind{fix:thm46-root}{degenerate}
+\fixkind{fix:claim52-cond}{gap}
+\fixkind{fix:lem53-homog}{statement}
+\fixkind{fix:cor55-pos}{statement}
+\fixkind{fix:lem57-range}{gap}
+\fixkind{fix:prop56-l1}{gap}
+\fixkind{fix:prop56-cut}{gap}
+\fixkind{fix:cor59-ii}{statement}
+\fixkind{fix:cor59-ii-proof}{statement}
+\fixkind{fix:cor510-exp}{misprint}
+
+=== kinds-2.tex new ca098106d8889cbaae3aa545127d3b8061c33d656eb22388868a70d78dfb530f
+@@ 1 1 0 1292
+% The kinds of entries 24 to 53, in the order of the text.
+\fixkind{fix:lem516-largek}{gap}
+\fixkind{fix:lem516-lem222}{gap}
+\fixkind{fix:eq25}{statement}
+\fixkind{fix:lem523-eps12}{statement}
+\fixkind{fix:lem527-hyp}{statement}
+\fixkind{fix:thm528-hyp}{statement}
+\fixkind{fix:lem62-degree}{statement}
+\fixkind{fix:lem62-hyp}{statement}
+\fixkind{fix:lem62-epsf}{degenerate}
+\fixkind{fix:lem62-epsb}{gap}
+\fixkind{fix:lem62-ax-empty}{degenerate}
+\fixkind{fix:sec7-r}{misprint}
+\fixkind{fix:sec7-ieu}{degenerate}
+\fixkind{fix:sec7-s}{misprint}
+\fixkind{fix:lem72-epseta}{gap}
+\fixkind{fix:lem73-epsf}{degenerate}
+\fixkind{fix:lem73-root}{degenerate}
+\fixkind{fix:lem73-2epseta}{misprint}
+\fixkind{fix:lem73-1mepsf}{misprint}
+\fixkind{fix:lem76-epseta}{gap}
+\fixkind{fix:lem76-case1}{gap}
+\fixkind{fix:lem77-root}{degenerate}
+\fixkind{fix:lem78-case3}{gap}
+\fixkind{fix:lem710-prod}{gap}
+\fixkind{fix:lem711-lem222}{gap}
+\fixkind{fix:lem711-cor224}{gap}
+\fixkind{fix:lem521-markov}{misprint}
+\fixkind{fix:lem522-markov}{gap}
+\fixkind{fix:lema1-ct0}{misprint}
+\fixkind{fix:lema1-cond}{gap}
+\fixkind{fix:eq25-lem523}{statement}
+\fixkind{fix:lem523-lem221}{misprint}
+\fixkind{fix:lem524-ct0}{misprint}
+\fixkind{fix:lem527-largez}{missing}
+\fixkind{fix:lem527-sr}{gap}
+\fixkind{fix:lem527-b0}{gap}
+
+=== kinds.tex new 75c6deb32b56bb675ae30f1a40eadc17590271a0ed04e5cc61746aa164010e35
+@@ 1 1 0 181
+% The kind of each correction: \fixkind{key}{kind}, in the order of the text.
+% Entries 1 to 23 are in kinds-1.tex, entries 24 to 53 in kinds-2.tex.
+\input{kinds-1}
+\input{kinds-2}
+
+=== matching.tex ecd381447c494c62a7b295add6ee3ac5a919c8f5d8b62013032a5b607b48a433 b3280b69eaef8728c2b0f9cb991a1d72762ac66dcdf17fc5ec9a1566eca6d2e6
+@@ 31 8 0 886
+ \fix{degree cut}\fixnote{fix:lem62-degree}{Without this restriction, \cref{lem:matching} fails on a 2-child triangle polygon cut. On the 4-cycle $V=\{0,1,2,3\}$ with $u_0=0$, $v_0=3$, and $x^0=1$ on the four cycle edges, the cut $S=\{1,2\}$ is a 2-child triangle polygon cut with $x(\delta^\uparrow(\{1\}))=x(\delta^\uparrow(\{2\}))=x_\bbe=1$ for $\bbe=(\{1\},\{2\})$, so $F_{\{1\}}=F_{\{2\}}=Z_{\{1\}}=Z_{\{2\}}=1$. Then \eqref{eq:matchedamount} forces $m_{\bbe,\{1\}}=m_{\bbe,\{2\}}=1$, giving $m_{\bbe,\{1\}}F_{\{1\}}+m_{\bbe,\{2\}}F_{\{2\}}=2>1+\alpha=x_\bbe(1+\alpha)$ for $\alpha=2\eps_\eta$, contradicting \eqref{eq:uvbadematch}. Restricting to degree cuts rules out 2-child cuts (which are polygon cuts by the hierarchy construction of \cref{subsec:poly-summary}), so every non-leaf degree cut satisfies $|\cA(S)|\ge 3$ as assumed in Claim~6.5, while leaf cuts hold vacuously.}
+@@ 31 93 0 11
+fix{0\le }\
+@@ 31 113 0 32
+\fix{, \eps_\eta\le\eps_{1/2}^2}
+@@ 31 114 0 685
+\fixnote{fix:lem62-hyp}{The statement omits $0\le\eps_{1/2}$, $\eps_\eta\le\eps_{1/2}^2$, and the explicit nonnegativity $m_{\bbe,u},m_{\bbe,v}\ge 0$ (with $m_{\bbe,u}=0$ on bad bundles $\bbe$). Without $\eps_{1/2}\ge 0$, negative values of $\eps_{1/2}$ and $\eps_B$ can make $F_u>1$ and push $c(t)$ above $c(s)$, while $\eps_\eta\le\eps_{1/2}^2$ is used at the end of the proof (and by \cref{thm:badedges}, whereas Case~1 fails when $\eps_\eta>5/2$). The matching constructed in the proof satisfies $m_{\bbe,u},m_{\bbe,v}\ge 0$ with $m_{\bbe,u}=0$ on bad bundles, which \cref{sec:payment} uses throughout. Every application of \cref{lem:matching} in the paper satisfies these bounds.}
+@@ 31 331 0 11
+\fix{\ge 0}
+@@ 31 392 0 11
+\fix{\ge 0}
+@@ 31 417 0 50
+\fix{ (with $m_{\bbe,u}=0$ on bad bundles $\bbe$)}
+@@ 38 78 0 6
+delm{\
+@@ 38 81 0 8
+}\fix{<}
+@@ 38 96 0 24
+\fixmark{fix:lem62-epsf}
+@@ 39 1 0 585
+\fixnotetext{By Definition~6.1, $z=\eps_F$ is $\eps_F$-fractional, so at $x(\delta^\uparrow(u))=\eps_F$ the original definition makes both $F_u=1-\eps_B$ and $Z_u=2$ active at once. That conflicts with the proof of \cref{lem:xdeltau<=epsF} (which assumes $F_u=1$ whenever $Z_u=2$) and with the boundary split in \cref{cor:topIncrease} and \cref{lem:topedge}. Making the condition in $Z_u$ strict aligns \cref{lem:matching} with Definition~6.1 and \cref{sec:payment}, and leaves the proof below valid with $x(\delta^\uparrow(u))\ge \eps_F$ in the second case of the bound on $c(u,t)$.}
+
+@@ 206 2 0 810
+\fix{We may assume without loss of generality that $\eps_B = 21\eps_{1/2}$: decreasing $\eps_B$ increases $F_u$ for every $u\in\cA(S)$ and only strengthens \eqref{eq:uvbadematch} because $m_{\bbe,u},m_{\bbe,v}\ge 0$.}\fixnote{fix:lem62-epsb}{Building the flow network directly with arbitrary $\eps_B\ge 21\eps_{1/2}$ fails when $\eps_B$ is large: at $\eps_B=1$ the definition $m_{\bbe,u}=f_{\bbe,u}/F_u$ divides by zero, for $\eps_B>1$ the capacities $c(u,t)$ become negative, and already for $\eps_B > 1509/2509$ the bound $(1/2+9\eps_{1/2})(1-\eps_B)$ in the second case of $c(u,t)$ drops below $1/5$, invalidating the bound on $c(\delta^\uparrow(W),t)$. Reducing first to $\eps_B=21\eps_{1/2}$ avoids all three problems because $\eps_{1/2}\le 0.0002$ ensures $F_u>0$ and $(1/2+9\eps_{1/2})(1-\eps_B)>1/5$.} 
+@@ 234 189 0 6
+delm{\
+@@ 234 191 0 8
+}\fix{<}
+@@ 237 77 0 6
+delm{\
+@@ 237 79 0 8
+}\fix{<}
+@@ 237 87 0 23
+\fixref{fix:lem62-epsf}
+@@ 299 14 0 5
+\del{
+@@ 299 58 0 79
+}\fix{let $A$ be a min $s$-$t$ cut with $A_X := A \cap X$ and $A_Y := A \cap Y$
+@@ 299 59 0 687
+ If $A_X = \emptyset$, then $c(A,\overline{A}) = c(A_Y,t) + c(s,X) \ge c(s,X) \ge c(t)$ by Claim~6.5. So assume $A_X \neq \emptyset$}.\fixnote{fix:lem62-ax-empty}{The condition $A \neq \{s\}$ does not rule out cuts with $A_X = \emptyset$ and $A_Y \neq \emptyset$ (for example, $A=\{s,u\}$ when $x(\delta^\uparrow(u))=0$, which has the same capacity as $\{s\}$). For such cuts we have $Q = \emptyset$ and $W = \cA(S)$, contradicting $W \neq S$, so \cref{fact:anothercutineq} does not apply. Splitting on $A_X = \emptyset$ handles all such cuts directly by Claim~6.5, and when $A_X \neq \emptyset$ we have $Q \neq \emptyset$ and hence $W \subsetneq \cA(S)$ (with $W = \emptyset$ trivial).}
+@@ 299 104 0 15
+\fix{nonempty }
+@@ 306 1 0 5
+\del{
+@@ 306 43 0 1
+}
+@@ 311 51 0 60
+\fix{ since $A_X \neq \emptyset$ implies $Q \neq \emptyset$}
+@@ 311 53 0 126
+\fix{If $W = \emptyset$, then $c(A,\overline{A}) \ge c(\delta^\uparrow(Q),t) = c(t)$. Otherwise $W \neq \emptyset$, and} \del{
+@@ 311 58 0 1
+}
+@@ 332 24 0 6
+\delm{
+@@ 332 25 0 10
+}\fix{\ge}
+@@ 332 32 0 23
+\fixref{fix:lem62-epsf}
+=== maxflow.tex 552e35bd26c3eea42f26fdc493cb7439bf21a8cdf6805b9e82ddb6184a9dd36c c6a20f1c8d853f1d737a7b6cb90ecd510d7a7661f4aac95b8c9857a64f3e651d
+@@ 19 180 0 6
+delm{\
+@@ 19 186 0 16
+}\fix{\subseteq}
+@@ 19 288 0 6
+\delm{
+@@ 19 293 0 12
+}\fix{0.005}
+@@ 21 1 0 941
+\fix{Moreover, if $100\eps < \alpha \le 1$ and $\eps \le 0.001$, then $\P{A'_T = B'_T = A_T = B_T = 1} \ge 0.02\alpha^3$.}\fixnote{fix:lem57-range}{In the proof of \cref{lem:maxflow}, \cref{lem:A'B'ABalpha} is invoked with $\alpha = \gamma - \eps = x(S_A) - x(S_B) - \eps$, which can be as large as $1$ (for example, $S_A = A$, $S_B = \emptyset$ with $x(A) = 1 + \eps$), far outside $\alpha < 0.001$. Both exponential approximations in the proof of \cref{lem:A'B'ABalpha} fail for large $\alpha$, and capping $\alpha$ at $0.001$ yields $0.11 \cdot 0.001^3 = 1.1 \cdot 10^{-10}$, which is smaller than the required cut bound $0.11(0.473\zeta)^2(\gamma - \zeta/2.1)$ even at $\zeta = \eps_M = 1/4000$ and $\gamma = 1$. Extending the $0.11\alpha^3$ bound to $\alpha < 0.005$ and adding the companion $0.02\alpha^3$ bound for $\alpha \le 1$ (and allowing $A' \subseteq A$) covers all cuts in \cref{lem:maxflow} (see note~\ref{fix:prop56-cut}).}
+
+@@ 36 115 0 6
+\delm{
+@@ 36 120 0 12
+}\fix{0.005}
+@@ 40 55 0 6
+\delm{
+@@ 40 60 0 12
+}\fix{0.005}
+@@ 53 1 0 1500
+\fix{For the second bound ($100\eps < \alpha \le 1$, $\eps \le 0.001$), the same conditioning on $(A\smallsetminus A')_T = (B\smallsetminus B')_T = 0$ holds with probability at least $0.98\alpha$ and gives \eqref{eq:ABpTflow}. Since $0.99\alpha < \alpha - \eps \le 1$ and $1 - e^{-x} \ge x/(1+x)$ for $x \ge 0$, \cref{lem:SR>=} gives $\PP{\nu}{A'_T \ge 1}, \PP{\nu}{B'_T \ge 1} \ge \frac{\alpha-\eps}{1+\alpha-\eps} \ge 0.49\alpha$. In Case~1 ($\EE{\nu}{A'_T+B'_T} > 1.5$), since $\EE{\nu}{A'_T+B'_T} \le 2 + 2\eps \le 2.002$, \cref{thm:rayleigh_expectconstprob} gives $\PP{\nu}{A'_T+B'_T=2} \ge 0.25$ and Markov's inequality gives $\PP{\nu}{A'_T\le 1}, \PP{\nu}{B'_T\le 1} \ge \alpha/2 - 1.5\eps \ge 0.485\alpha$. Applying the $\eps'/2$ bound of \cref{lem:SRA=nA} with $\eps' = (0.49\alpha)(0.485\alpha) \le 1/3$ yields $\PP{\nu}{A'_T=1 \mid A'_T+B'_T=2} \ge 0.11\alpha^2$, and therefore $\P{A'_T=B'_T=A_T=B_T=1} \ge (0.98\alpha)(0.25)(0.11\alpha^2) \ge 0.02\alpha^3$. In Case~2 ($\EE{\nu}{A'_T+B'_T} \le 1.5$, which forces $\alpha \le 0.5$), \cref{thm:rayleigh_expectconstprob} gives $\PP{\nu}{A'_T+B'_T=2} \ge \min\{e^{-1}/2, \alpha e^{-\alpha}\} \ge 0.36\alpha$ and Markov's inequality gives $\PP{\nu}{A'_T\le 1}, \PP{\nu}{B'_T\le 1} \ge 0.25$. Applying the $\eps'/2$ bound of \cref{lem:SRA=nA} with $\eps' = (0.49\alpha)(0.25) \le 1/3$ yields $\PP{\nu}{A'_T=1 \mid A'_T+B'_T=2} \ge 0.06\alpha$, and therefore $\P{A'_T=B'_T=A_T=B_T=1} \ge (0.98\alpha)(0.36\alpha)(0.06\alpha) \ge 0.02\alpha^3$.}
+
+@@ 75 3 0 5
+\del{
+@@ 75 165 2 793
+}\fix{Since $\sum_{e\in A} z_e/z = 1$, summing the pointwise identity $|x_e - z_e/z| = 2\max\{z_e/z - x_e, 0\} + (x_e - z_e/z)$ over $e \in A$ gives an extra term $\sum_{e\in A} x_e - 1 \le \eps$.}\fixnote{fix:prop56-l1}{The vector $x$ on $A$ satisfies $\sum_{e\in A} x_e = \E{A_T} \in [1-\eps, 1+\eps]$ and need not sum to $1$, so $x$ is not a probability distribution on $A$. When $A = \{e_1, e_2\}$, $x_{e_1} = x_{e_2} = (1+\eps)/2$, and $z_{e_1}/z = z_{e_2}/z = 1/2$, we have $z_e/z < x_e$ for every $e \in A$, so the printed right-hand side is $0$ while the left-hand side is $\eps > 0$. Keeping the exact normalization term $\sum_{e\in A} x_e - 1 \le \eps$ yields $2\frac{(1+\eps)(\zeta/2.1+\eps)}{1-\zeta/2.1-\eps} + \eps \le 0.963\zeta \le \zeta$ for $0 \le 330\eps < \zeta < 0.002$.}
+
+@@ 77 117 0 43
+ \fix{+ \left(\sum_{e\in A} x_e - 1\right)}
+@@ 78 100 0 13
+fix{+ \eps} \
+@@ 79 68 0 14
+ \fix{+ \eps} 
+@@ 79 127 0 13
+fix{+ \eps} \
+@@ 100 2 0 179
+\fix{Since $\gamma = x(S_A) - x(S_B) \le x(A) \le 1 + \eps$, we have $\alpha := \gamma - \eps \in (\zeta/2.1 - \eps, 1]$, with $\alpha > 100\eps$ and $\eps < \zeta/330 < 0.001$. }
+@@ 100 32 0 107
+\fix{with $c_\alpha := 0.11$ if $\alpha < 0.005$ and $c_\alpha := 0.02$ if $0.005 \le \alpha \le 1$, }\del{
+@@ 100 90 0 1
+}
+@@ 101 110 0 6
+\delm{
+@@ 101 114 0 15
+}\fix{c_\alpha}
+@@ 103 74 0 6
+\delm{
+@@ 103 78 0 15
+}\fix{c_\alpha}
+@@ 104 52 0 6
+\delm{
+@@ 104 56 0 15
+}\fix{c_\alpha}
+@@ 105 37 0 6
+\delm{
+@@ 105 41 0 15
+}\fix{c_\alpha}
+@@ 109 11 0 6
+\delm{
+@@ 109 15 0 15
+}\fix{c_\alpha}
+@@ 110 59 0 6
+\delm{
+@@ 110 63 0 15
+}\fix{c_\alpha}
+@@ 110 200 0 51
+\fix{ and $\gamma - \eps > \gamma - \zeta/2.1 > 0$}
+@@ 110 272 0 59
+\fix{, which satisfies the requirement both for $\alpha < 0
+@@ 110 273 0 626
+005$ (since $0.11\alpha^2 \ge 0.11(0.473\zeta)^2$) and for $0.005 \le \alpha \le 1$ (since $\zeta < 0.002$ implies $0.02\alpha^2 \ge 5 \cdot 10^{-7} > 9.85 \cdot 10^{-8} > 0.11(0.473\zeta)^2$)}.\fixnote{fix:prop56-cut}{See note~\ref{fix:lem57-range}. Because $\alpha = \gamma - \eps$ can be as large as $1$, the cut bound splits into $\alpha < 0.005$ (using the $0.11\alpha^3$ bound of \cref{lem:A'B'ABalpha}) and $0.005 \le \alpha \le 1$ (using the $0.02\alpha^3$ bound). In the second regime, $0.02\alpha^2 \ge 5\cdot 10^{-7} > 0.11(0.473\zeta)^2$ for all $\zeta < 0.002$, so the same choice of $\beta$ works for every cut.}
+@@ 131 41 0 61
+ \fix{with $F \cap A = \emptyset$ or $F \cap B = \emptyset$,}
+@@ 131 126 0 6
+delm{\
+@@ 131 134 0 41
+}\fix{\frac{3}{2}\eps_\eta + x(F \cap C)}
+@@ 131 155 0 17
+\fix{($\ell_1$) }
+@@ 131 163 0 8
+\fix{, i
+@@ 131 164 0 1280
+e., $\sum_{e\in F} |x_e - \P{e\in T \mid \cE_S}| \le \eps_M + \frac{3}{2}\eps_\eta + x(F \cap C)$ (and up to $2\eps_M + \frac{3}{2}\eps_\eta + x(F \cap C)$ for arbitrary $F \subseteq \delta(S)$)}.\fixnote{fix:cor59-ii}{The printed bound $\eps_M + \eps_\eta$ for arbitrary $F \subseteq \delta(S)$ fails on two counts. First, \cref{lem:maxflow} bounds the $\ell_1$ marginal error by $\eps_M$ on $A$ and on $B$ separately, so for $F = A \cup B$ the error from $\cE_{A,B}$ alone can reach $2\eps_M$ (even when $\eps_\eta = 0$). Second, passing from $\mu$ to $\nu = \{\mu \mid S\text{ is a tree}, C_T = 0\}$ decreases marginals on $A \cup B$ by up to $\eps_\eta/2$ (\cref{lem:treeconditioning}) and increases them by up to $\eps_\eta$ (\cref{fact:e0}), while dropping every edge in $F \cap C$ to $0$: on a $6$-vertex Held--Karp graph with $\eps_\eta = 10^{-11}$, an admissible event $\cE_{A,B}$ gives $\ell_1$ error $\eps_M + 1.25\eps_\eta > \eps_M + \eps_\eta$ on $F = A \cup C$ even though $F \cap B = \emptyset$. Requiring $F \cap A = \emptyset$ or $F \cap B = \emptyset$ and replacing $\eps_\eta$ by $\frac{3}{2}\eps_\eta + x(F \cap C)$ repairs part~(ii), and all downstream uses already have $F \cap C = \emptyset$ and use $\eps_M + 2\eps_\eta \ge \eps_M + \frac{3}{2}\eps_\eta$.}
+@@ 143 21 2 226
+\fix{Let $F' := F \cap (A \cup B)$ and let $\mu_1 := \{\mu \mid S\text{ is a tree}\}$, so $\nu = \{\mu_1 \mid C_T = 0\}$. Since $F \cap A = \emptyset$ or $F \cap B = \emptyset$, we have $F' \subseteq A$ or $F' \subseteq B$, so
+@@ 143 41 0 1054
+} gives $\sum_{e\in F'} |\PP{\nu}{e} - \PP{\nu}{e \mid \cE_{A,B}(T_{G/S})}| \le \eps_M$ (and $\le 2\eps_M$ for arbitrary $F \subseteq \delta(S)$ by summing the bounds on $A$ and $B$). For $\mu \to \mu_1$, since $S$ is an $\eps_\eta$-near minimum cut, \cref{lem:treeconditioning} gives $\PP{\mu_1}{e} \le x_e$ for every $e \in \delta(S)$ and $\sum_{e\in F'} (x_e - \PP{\mu_1}{e}) \le \eps_\eta/2$. For $\mu_1 \to \nu$, \cref{fact:e0} gives $\PP{\nu}{e} \ge \PP{\mu_1}{e}$ for every $e \in F'$ and $\sum_{e\in F'} (\PP{\nu}{e} - \PP{\mu_1}{e}) \le \EE{\mu_1}{C_T} \le x(C) \le \eps_\eta$. Finally, $\P{e \in T \mid \cE_S} = 0$ for all $e \in F \cap C$, contributing $x(F \cap C)$. By the triangle inequality,
+\begin{align*}
+\sum_{e\in F} |x_e - \P{e \in T \mid \cE_S}| &\le \sum_{e\in F'} |x_e - \PP{\mu_1}{e}| + \sum_{e\in F'} |\PP{\mu_1}{e} - \PP{\nu}{e}| \\
+&\quad + \sum_{e\in F'} |\PP{\nu}{e} - \PP{\nu}{e \mid \cE_{A,B}}| + x(F \cap C) \le \eps_M + \frac{3}{2}\eps_\eta + x(F \cap C),
+\end{align*}
+which proves (ii). }\del{By \mbox{\cref{lem:maxflow}
+@@ 143 144 0 1
+}
+@@ 144 3 0 6
+\delm{
+@@ 144 96 0 1
+}
+@@ 145 1 0 5
+\del{
+@@ 145 88 0 1
+}
+@@ 146 3 0 6
+\delm{
+@@ 146 104 0 1
+}
+@@ 148 1 0 5
+\del{
+@@ 148 18 0 1
+}
+@@ 151 1 0 14
+ \fix{(writing
+@@ 151 3 0 287
+F_2 := F \cap \delta(S)$ and $F'_2 := F \cap (A \cup B)$, the bounds above give $x(F'_2) - \eps_\eta/2 \le \EE{\mu_1}{(F'_2)_T} \le \EE{\nu}{(F'_2)_T} \le x(F'_2) + \eps_\eta$, while $x(F'_2) = x(F_2) - x(F \cap C) \ge x(F_2) - \eps_\eta$ and $(F_2)_T = (F'_2)_T$ under $\cE_S$) }$\delm{
+@@ 151 51 0 356
+}$ \fix{$q_{G/S} \in \bigl[x(F_2) - (\eps_M + \frac{3}{2}\eps_\eta),\, x(F_2) + (\eps_M + \eps_\eta)\bigr]$}.\fixnote{fix:cor59-ii-proof}{See note~\ref{fix:cor59-ii}. The printed proof bounded only the signed expectation $\EE{\nu}{(F\cap\delta(S))_T}$ rather than the $\ell_1$ sum over $F$, and omitted the $-x(F \cap C)$ drop when $F \cap C \neq \emptyset
+@@ 151 53 0 301
+ Splitting the $\ell_1$ shift across $\mu \to \mu_1 \to \nu \to (\nu \mid \cE_{A,B})$ proves the corrected part~(ii), and tracking the signed interval $[x(F \cap \delta(S)) - (\eps_M + \frac{3}{2}\eps_\eta),\, x(F \cap \delta(S)) + (\eps_M + \eps_\eta)]$ for $q_{G/S}$ preserves part~(iii) unchanged.}
+@@ 198 218 0 6
+\delm{
+@@ 198 223 0 14
+}\fix{0.00026}
+@@ 198 264 0 6
+\delm{
+@@ 198 269 0 14
+}\fix{0.00026}
+@@ 198 270 0 88
+\fix{, since $\eps_M = 1/4000$ and $660\eps_\eta < \eps_M$ by \cref{def:max-flow-event}}
+@@ 200 110 0 6
+\delm{
+@@ 200 115 0 14
+}\fix{1.99948}
+@@ 201 12 0 457
+\fixnote{fix:cor510-exp}{Rounding $q \in 2 \pm (\eps_M + 3\eps_\eta)$ to $2 \pm 0.001$ gives only $2(q-1) \ge 1.998$ rather than $1.999$, and $\frac{1}{2}(1 + e^{-1.998}) \approx 0.567803 > 0.5678$. Keeping the bound $\eps_M + 3\eps_\eta < 0.00026$ from \cref{def:max-flow-event} ($\eps_M = 1/4000$, $660\eps_\eta < \eps_M$) gives $2(q-1) \ge 1.99948$ and $\frac{1}{2}(1 + e^{-1.99948}) \le 0.56771 \le 0.5678$, so \cref{lem:bottompaymentprob} still holds.}
+=== overview.tex a983b137d2012449c0b37479ecfc17bf38979a26a17c7e4b1b5453c4335decf0 2f0cb7406106aeead0b8b7c5316c3be9059be7b17705ab9cf9ff19deff72d461
+@@ 44 9 0 6
+\delm{
+@@ 44 24 0 1
+}
+@@ 44 74 0 288
+ \fix{(defined as the unique maximizer of Shannon entropy $H(q) = -\sum_{T \in \cT} q(T) \ln q(T)$ over all spanning tree distributions on $G$ with marginals $x$; existence follows from Edmonds' spanning tree polytope theorem and compactness, and uniqueness from strict concavity of $H$)}
+@@ 44 174 0 2648
+\fix{ Since $x$ lies on the boundary of the spanning tree polytope, no finite positive weight vector $\lambda^*$ realizes $x$, so we verify that $\mu$ inherits the properties of $\lambda$-uniform distributions used in the proof of \cref{thm:maintechnical}. Let $F_x$ be the minimal face of the spanning tree polytope containing $x$ and let $\cT_x = \{T \in \cT : \mathbf{1}_T \in F_x\}$. Since $x$ lies in the relative interior of $F_x$, there exist $\gamma^* \in \R^E$ with $\mu(T) \propto e^{\gamma^*(T)}$ on $\cT_x$ and $\mu(T) = 0$ outside $\cT_x$, together with an outward normal $a \in \R^E$ of $F_x$ such that $\langle a, \mathbf{1}_T \rangle$ is constant on $\cT_x$ and strictly smaller on $\cT \smallsetminus \cT_x$. Setting $\lambda^{(t)}_e = \exp(\gamma^*_e + t a_e) > 0$ gives $\mu = \lim_{t\to\infty} \mu_{\lambda^{(t)}}$ pointwise. Because each $\mu_{\lambda^{(t)}}$ is strongly Rayleigh and $g_\mu(\bone) = 1 \neq 0$, Hurwitz's theorem implies that $\mu$ is strongly Rayleigh. Hence \cref{lem:treeconditioning}, \cref{lem:wpath}, and \cref{lem:crossingcorrelation} apply to $\mu$, as their proofs use only strong Rayleighness and spanning-tree support. Finally, \cref{fact:treeIndep} extends to $\mu$: for any nonempty $S \subsetneq V$ with $p = \P{S\text{ is a tree}} > 0$, let $\nu = \{\mu \mid S\text{ is a tree}\}$ and let $\nu_1, \nu_2$ be the projections of $\nu$ onto $E(S)$ and $E \smallsetminus E(S)$. By the chain rule of entropy, replacing $\nu$ on $\{S\text{ is a tree}\}$ by any distribution $\nu'$ supported on trees of $G[S] \times G/S$ with the same marginals preserves the marginals $x$ and changes $H(\mu)$ by $p(H(\nu') - H(\nu))$. Maximality of $H(\mu)$ therefore forces $H(\nu) \ge H(\nu_1 \times \nu_2) = H(\nu_1) + H(\nu_2)$, which by subadditivity of entropy implies $\nu = \nu_1 \times \nu_2$, and also forces $\nu_1$ and $\nu_2$ to maximize entropy on $G[S]$ and $G/S$ for their marginals.}\fixnote{fix:thm11-boundary}{For every TSP instance on $n_0 \ge 3$ cities, splitting a vertex into $u_0$ and $v_0$ forces $x(\delta(u_0)) = 1$ with at least two edges incident to $u_0$ in $E$. Since $G$ is connected, some spanning tree $T_0 \subseteq E$ has $\deg_{T_0}(u_0) \ge 2$; any positive weight vector $\lambda^*$ gives $T_0$ positive probability and hence $\E{\deg_T(u_0)} > 1$, so no finite $\lambda^*$ achieves exact marginals $x$. Defining $\mu$ by entropy maximization, taking a limit of $\lambda$-uniform distributions along an outward normal of the minimal face $F_x$ to apply Hurwitz's theorem, and deducing \cref{fact:treeIndep} from entropy maximality restores every property used in Sections~3--7.}
+@@ 64 105 0 7
+\fix{-}
+@@ 64 115 0 178
+\fixnote{fix:thm11-sign}{A minus sign is missing: property~(i) of \cref{thm:maintechnical} states $s_e \ge -x_e \beta$, and the preceding display uses $-\decrease x(\delta(S))$.}
+@@ 79 322 0 75
+\fix{(since $\sum_{e\in E}\PP{\mu_\lambda}{e} = \sum_{e\in E} x_e = n-1$)} 
+@@ 80 57 0 79
+fix{= 2\sum_{e\in E : \PP{\mu_\lambda}{e} > x_e} (\PP{\mu_\lambda}{e} - x_e)} \
+@@ 80 61 0 6
+\delm{
+@@ 80 68 0 27
+}\fix{2(n-1)\delta =: \eps}
+@@ 81 51 2 12
+ \del{\mbox{
+@@ 81 70 0 31
+}}}\fix{\cite[Theorem~10]{SV19}
+@@ 81 140 0 6
+\delm{
+@@ 81 152 0 53
+}\fix{\sqrt{2(\delta_0 + 4R\eps)} + \sqrt{2\delta_0}}
+@@ 81 156 0 628
+\fix{, where $m = |E| \le n(n-1)/2$, $\delta_0 = \eps^2 / (8(n-1))$, and $R = m\sqrt{m}\bigl((n-2)\ln n + \ln(2m/\delta_0)\bigr)$ (using that $\mu_\lambda$ maximizes entropy for its own marginals and that the spanning tree polytope on $n \ge 3$ vertices has at most $n^{n-2}$ spanning trees, facet complexity $1$, and Euclidean diameter at most $\sqrt{2(n-1)}$). Choosing $\delta = 1/k$ with $k = 107584\, n^{12} Q^4$ and $Q = 10^{38}$ gives $\delta_0 = (n-1)/(2k^2) \le n^6/\sqrt{k}$, $2m/\delta_0 \le 2nk^2$, and $\ln(2m/\delta_0) \le 4(2nk^2)^{1/4} \le 4n\sqrt{k}$, whence $R \le 5n^5\sqrt{k}$ and $4R\eps \le 40n^6/\sqrt{k}$
+@@ 81 167 0 107
+ $q \le 2\sqrt{82n^6/\sqrt{k}} = \sqrt{328n^6/\sqrt{k}} \le 1/Q = 10^{-38} \le \frac{\eps_P\decrease}{100}$
+@@ 81 169 0 40
+while $1/\delta = k = \poly(n)$ so \cref
+@@ 81 170 0 850
+thm:maxentropycomp} runs in polynomial time}.\fixnote{fix:thm11-stability}{The cited stability result \cite[Theorem~4]{SV19} (and its full form \cite[Theorem~10]{SV19}) gives a square-root bound $O(\sqrt{R\eps})$ rather than the linear bound $O(n^4\delta)$; indeed, \cite[p.~5]{SV19} notes that improving $\sqrt{\eps}$ to $\eps$ is open. Under \cite[Theorem~10]{SV19}, choosing $\delta \ll n^{-4}$ is insufficient because the bound scales as $\Theta(\sqrt{n\ln n})$ at $\delta = c\, n^{-4}$ (and the $\ell_1$ marginal distance from one-sided marginals is $2(n-1)\delta$ rather than $n\delta$). Because $\eps_P \decrease / 100$ is a positive constant, shrinking $\delta$ to $(107584\, n^{12} Q^4)^{-1}$ with $Q = 10^{38}$ still keeps $1/\delta$ polynomial in $n$ and achieves $q \le 1/Q \le \eps_P \decrease / 100$ for all $n \ge 3$.} \del{Therefore, 
+@@ 81 205 1 0
+
+@@ 81 270 0 1
+}
+@@ 85 176 0 6
+\delm{
+@@ 85 177 0 311
+}\fix{2.8}\cdot 10^{-36}$\fixnote{fix:thm11-const}{With $\eps_P = 3.12 \cdot 10^{-16}$ and $\beta = \eps_P / 5362.8$, the leading term is $\frac{1}{6}\eps_P \beta \approx 3.025 \cdot 10^{-36}$, so the bound on the preceding line gives $(\frac{1}{6} - \frac{1}{100})\eps_P \beta \approx 2.844 \cdot 10^{-36} < 3 
+@@ 85 193 0 137
+(and subtracting $\delta$ leaves more than $2.8 \cdot 10^{-36}$). Because $2.8 \cdot 10^{-36} > 10^{-36}$, \cref{thm:main} still holds.} 
+=== paper.tex 316bc6ce9bd684335b5a2b371fcc427b52abf89502ec3a2d70422dc514dab543 29de56dc84f6bf0a36f4df253b45f9eec30a00e7e3478fca113923280da08408
+@@ 1 1 0 79
+% Corrected copy of arXiv:2007.01409v6. The changes are marked; see about.tex.
+
+@@ 41 1 0 121
+% thmtools is loaded after the theorems below: with the LaTeX of TeX Live 2026, thmtools 0.76
+% loaded before them stops 
+@@ 41 2 10 10
+newtheorem
+@@ 41 13 8 5
+lemma
+@@ 41 22 2 43
+[theorem] with "\c@lemma already defined".
+
+@@ 62 1 0 254
+\usepackage{thmtools}
+% The source gives cleveref no names for these kinds of results, so the arXiv copy prints "??"
+% for references to them.
+\crefname{fact}{Fact}{Facts}
+\crefname{claim}{Claim}{Claims}
+\crefname{observation}{Observation}{Observations}
+
+@@ 196 1 0 30
+\input{fixes}
+\input{kinds}
+
+
+
+@@ 209 1 0 27
+
+\clearpage
+
+\input{about}
+
+=== payment.tex a1c7c8c4e51fa66058144496ac48207761c84f1fd6cb36853aae949f8c4157f0 a501e8632c5961bc4a8185e60c773beef823463a0eafb43c4ede179c32209a09
+@@ 50 81 0 11
+\fix{good }
+@@ 50 110 0 34
+\\
+ \fix{0} & \fix{\text{otherwise
+@@ 50 111 0 22
+}}\fixmark{fix:sec7-r}
+@@ 52 1 0 203
+\fixnotetext{Edges in bad top edge bundles and edges incident to $u_0$ or $v_0$ have no reduction event, so $r_e=0$ on them. The proof of \cref{thm:payment-main} uses this when verifying property~(ii).}
+
+@@ 76 1 0 443
+\fix{with $I_{\bbe,u}:=0$ whenever $x(\delta^\uparrow(u))=0$}\fixnote{fix:sec7-ieu}{By \eqref{eq:matchedamount}, $\sum_{\bbf\in\delta^\rightarrow(u)} m_{\bbf,u} = x(\delta^\uparrow(u))Z_u$, which vanishes whenever $x(\delta^\uparrow(u))=0$. Setting $I_{\bbe,u}:=0$ in that case avoids $0/0$ and preserves property~(iv) in the proof of \cref{thm:payment-main}, because every $g\in\delta^\uparrow(u)$ then has $x_g=0$ and hence $r_g=0$.}\fix{,} 
+@@ 102 20 0 56
+\delm{E'}\fix{E_g}$ define\fixnote{fix:sec7-s}{The set $
+@@ 102 24 6 164
+is not defined here. The proof of \cref{thm:payment-main} defines $E_g$ just above and sets $s_e=0$ for $e\notin E_g$, matching property~(ii) and \ref{fix:sec7-r}.}
+@@ 104 86 0 11
+\fix{good }
+@@ 105 59 1 1
+,
+@@ 108 1 0 41
+\fix{and set $s_e=0$ for $e\notin E_g$.}
+
+@@ 126 1 0 151
+\fix{When $x(\delta^\uparrow(S))=0$, both sums vanish because $r_g=0$ for all $g\in\delta^\uparrow(S)$ and $I_{\bbe,S}=0$}\fixref{fix:sec7-ieu}\fix{.}
+
+@@ 190 41 0 6
+delm{\
+@@ 190 44 0 8
+}\fix{=}
+@@ 190 80 0 6
+delm{\
+@@ 190 100 0 19
+}}\fix{\eps_{1/2}^2
+@@ 190 139 0 737
+\fixnote{fix:lem72-epseta}{The proof of \cref{cor:topIncrease} calls \cref{lem:xdeltau<=epsF}, whose final step requires $2\eps_\eta \le \eps_{1/1}(\frac15(1-1.2\eps_F)(1-21\eps_{1/2})-\frac16)$, as well as $\eps_\eta \le \eps_{1/2}^2$ for \cref{lem:matching,lem:three-nodes-good}. At $\eps_{1/2}=0.0002$, $\eps_{1/1}=\eps_{1/2}/12$, and $\eps_\eta=\eps_{1/1}/100$, the left-hand side $2\eps_\eta = 1/3{,}000{,}000$ exceeds the right-hand side $8057/56{,}250{,}000{,}000$ by more than a factor of $2$. Fixing $\eps_{1/1}=\eps_{1/2}/12$ (as in \eqref{eq:constants}) and strengthening the bound to $\eps_\eta \le \eps_{1/2}^2$ gives $2\eps_\eta \le 0.0048\eps_{1/1}$, which satisfies both that inequality and $\eps_\eta < \eps_{1/1}/100$.}
+@@ 197 86 0 6
+\delm{
+@@ 197 87 0 10
+}\fix{\ge}
+@@ 197 95 0 563
+\fixnote{fix:lem73-epsf}{In \cref{lem:topedge} and the proof of \cref{cor:topIncrease}, the boundary $x(\delta^\uparrow(u))=\eps_F$ was routed to \cref{lem:xdeltau<=epsF}, whose statement requires strict inequality $x(\delta^\uparrow(u))<\eps_F$ and whose proof uses $F_u=1$ (whereas $z=\eps_F$ is $\eps_F$-fractional by Definition~6.1, so $F_u=1-\eps_B$). Including $x(\delta^\uparrow(u))=\eps_F$ in \cref{lem:topedge} (and matching $Z_u$ from \ref{fix:lem62-epsf}) closes the gap, since Case~3 of the proof below covers the closed interval $[\eps_F,1-\eps_F]$.}
+@@ 228 39 0 6
+delm{\
+@@ 228 42 0 8
+}\fix{<}
+@@ 228 77 0 6
+delm{\
+@@ 228 80 0 8
+}\fix{<}
+@@ 228 208 0 6
+\delm{
+@@ 228 209 0 10
+}\fix{\ge}
+@@ 228 217 0 23
+\fixref{fix:lem73-epsf}
+@@ 232 55 0 6
+delm{\
+@@ 232 58 0 8
+}\fix{<}
+@@ 232 65 0 23
+}\fixref{fix:lem62-epsf
+@@ 260 128 0 59
+\fix{, up to the root $S_m = V \smallsetminus \{u_0,v_0\}$}
+@@ 263 138 1 27
+\fix{\text{ for }1\le i<m},
+@@ 264 1 0 45
+\fix{and set $\delta^{\ge m+1}:=\emptyset$. }
+@@ 264 32 0 19
+\fix{($1\le i<m$) }
+@@ 264 85 0 169
+\fix{, whereas $\delta^{\ge m}=\delta(u)\cap\delta(\{u_0,v_0\})$ consists of edges incident to $u_0$ or $v_0$, which are bad by \cref{def:goodedges} and satisfy $r_g=0$}
+@@ 264 86 0 691
+\fixnote{fix:lem73-root}{The root cut $S_m = V \smallsetminus \{u_0,v_0\}$ has no parent in $\cH$, so $\delta^\rightarrow(S_m)$, $\delta^m$, and $\delta^{\ge m+1}$ are undefined, and edges in $\delta^{\ge m} = \delta(u)\cap\delta(\{u_0,v_0\})$ are neither top nor bottom edges. This corner case arises whenever a child $u$ of a root degree cut has $x(\delta(u)\cap\delta(\{u_0,v_0\})) \ge 1-\eps_{1/1}$, giving $j=m$ in Case~1a. Including $\delta^{\ge m}$ in $\delta^\uparrow_\text{bad}(u)$ (valid since $r_g=0$ on $\delta(\{u_0,v_0\})$), checking $x(\delta^\uparrow_\text{bad}(u)) \ge 0.006$ first to force $j < m$, and setting $\delta^{\ge m+1} := \emptyset$ resolves Cases~1a, 1b, and 2.}
+@@ 277 137 0 5
+\del{
+@@ 277 143 0 1
+}
+@@ 277 149 0 69
+\fix{(bad top edges together with edges incident to $u_0$ or $v_0$) }
+@@ 303 103 0 5
+\del{
+@@ 303 106 0 17
+}\fix{non-bottom}
+@@ 365 2 0 205
+\fix{If $x(\delta^\uparrow_\text{bad}(u)) \ge 0.006$, then \eqref{payineq} holds by \eqref{eq:toptopgoalbottom}. Otherwise $x(\delta^{\ge m}) \le x(\delta^\uparrow_\text{bad}(u)) < 0.006 < 1-\eps_{1/1}$. }
+@@ 371 29 0 88
+\fix{, and whenever $j$ exists we have $j < m$ since $x(\delta^{\ge m}) < 1-\eps_{1/1}$}
+@@ 396 105 0 6
+delm{\
+@@ 396 155 0 96
+}}\fix{(\delta^{\ge j +1} \smallsetminus \delta^{\ge \ell+1}) \cap \delta^\uparrow_\text{top}(u)
+@@ 397 117 0 6
+delm{\
+@@ 397 128 0 65
+}\fix{\max\{2\eps_\eta,\eps_{1/1}^2\}}\fixmark{fix:lem73-2epseta}
+@@ 398 1 0 414
+\fixnotetext{By \cref{claim:top}, the error term is $\max\{2\eps_\eta,\eps_{1/1}^2\}$ rather than $\eps_{1/1}^2$, and under $\eps_\eta\le\eps_{1/1}/100$ we can have $2\eps_\eta>\eps_{1/1}^2$. Since $\max\{2\eps_\eta,\eps_{1/1}^2\}\le 0.02\eps_{1/1}$, we still have $x(D)(\eps_{1/1}-\max\{2\eps_\eta,\eps_{1/1}^2\}) > 0.24\cdot 0.98\eps_{1/1} > (\eps_{1/1}/5)(1+\eps_\eta)$, so \eqref{eq:toptopgoalgoodtop} holds.}
+
+@@ 413 90 0 5
+\del{
+@@ 413 93 0 17
+}\fix{non-bottom}
+@@ 425 29 0 6
+\delm{
+@@ 425 30 0 10
+}\fix{\le}
+@@ 425 54 0 6
+\delm{
+@@ 425 55 0 10
+}\fix{\le}
+@@ 426 48 0 346
+\fixnote{fix:lem73-1mepsf}{The original strict inequalities left both $x(\delta^\uparrow(u))=\eps_F$ (see \ref{fix:lem73-epsf}) and $x(\delta^\uparrow(u))=1-\eps_F$ uncovered between Cases~2 and~3. By Definition~6.1, $z=1-\eps_F$ is $\eps_F$-fractional, so $F_u=1-\eps_B$, and \cref{claim:top} applies on the closed interval $[\eps_F,1-\eps_F]$.}
+@@ 505 161 0 6
+delm{\
+@@ 505 164 0 8
+}\fix{=}
+@@ 505 176 0 68
+\delm{10}\fix{12}$\fix{, $\eps_\eta\le \eps_{1/2}^2$, and $\eps_F=1/
+@@ 505 179 0 457
+}\fixnote{fix:lem76-epseta}{As in \ref{fix:lem72-epseta}, the proof of \cref{lem:xdeltau<=epsF} calls \cref{lem:topedge} (which requires $\eps_{1/1}\le \eps_{1/2}/12$), uses $\eps_\eta \le \eps_{1/2}^2$ in Case~1 and in \cref{lem:matching}, and needs $2\eps_\eta \le \eps_{1/1}(\frac15(1-1.2\eps_F)(1-21\eps_{1/2})-\frac16)$ at the end of Case~1. Setting $\eps_{1/1}=\eps_{1/2}/12$, $\eps_\eta\le \eps_{1/2}^2$, and $\eps_F=1/10$ supplies all three bounds.}
+@@ 511 73 0 6
+delm{\
+@@ 511 75 0 8
+}\fix{<}
+@@ 511 83 0 23
+\fixref{fix:lem73-epsf}
+@@ 571 110 0 6
+\delm{
+@@ 571 132 0 66
+}\fix{2-\eps_F-\frac{1+2\eps_\eta}{1-\eps_B}(2+3\eps_\eta-x_\bbe)}
+@@ 571 159 0 25
+\fixmark{fix:lem76-case1}
+@@ 571 162 2 661
+
+\fixnotetext{The intermediate inequality $x_\bbe-\eps_F-4\eps_B \ge (1-1.2\eps_F)x_\bbe$ fails whenever $x_\bbe < 73/75$ (for example, at $x_\bbe=0.9$, $\eps_F=0.1$, and $\eps_B=21\cdot 0.0002=0.0042$, the left-hand side is $0.7832 < 0.7920$), whereas \eqref{eq:edeltupvlarge} only gives $x_\bbe \ge 1-\eps_F-\eps_\eta$. Keeping the exact lower bound from the display above avoids the loose $-4\eps_B$ step: using $2-x_\bbe \le 1+\eps_F+\eps_\eta$ from \eqref{eq:edeltupvlarge}, it is at least $x_\bbe-\eps_F-1.2\eps_B$, which is at least $(1-1.2\eps_F)x_\bbe$ for $\eps_F=1/10$, $\eps_B=21\eps_{1/2}$, $\eps_{1/2}\le 0.0002$, and $\eps_\eta\le\eps_{1/2}^2$.}
+
+@@ 577 61 0 63
+\fix{, $\eps_{1/1}=\eps_{1/2}/12$, $\eps_\eta\le\eps_{1/2}^2$,}
+@@ 625 1 0 370
+\fix{If $S = V \smallsetminus \{u_0,v_0\}$ is the root of $\cH$, then every edge in $\delta(S) = \delta(\{u_0,v_0\})$ is incident to $u_0$ or $v_0$, hence bad by \cref{def:goodedges}, so $r_e = 0$ for all $e \in \delta(S)$ and $I_S = 0$ identically. Thus $\E{I_S} = 0 \le 0.99994\beta p$. Otherwise $S \neq V \smallsetminus \{u_0,v_0\}$, so $\p(S)$ exists, and we }\del{
+@@ 625 7 0 1
+}
+@@ 625 106 0 643
+\fixnote{fix:lem77-root}{Under \cref{def:hierarchy} and the hierarchy construction of \cref{subsec:poly-summary}, the root cut $V \smallsetminus \{u_0,v_0\}$ can itself be a polygon cut (for example, on the $n$-cycle with $x^0=1$ on all cycle edges for any $n\ge 4$, where $V \smallsetminus \{u_0,v_0\}$ is a triangle cut for $n=4$ and a non-triangle polygon cut for $n\ge 5$). In that case $\p(S)$ does not exist, so $\delta^\uparrow(S)$, $\delta^\rightarrow(S)$, and Cases~1--3 are undefined. Handling $S = V \smallsetminus \{u_0,v_0\}$ first resolves this case directly because all edges in $\delta(\{u_0,v_0\})$ are bad and never reduced.}
+@@ 758 42 0 304
+\fix{Let $A',B',C'$ be the degree partitioning of $\delta(S)$ (\cref{def:abcdegpartitioning}). By \cref{rem:poly-and-degree-partition}, after swapping $A'$ and $B'$ if needed, we have $A'\subseteq A$, $B'\subseteq B$, and $C\subseteq C'$, with $x(C')\le 2\eps_{1/1}+\eps_\eta$ by \eqref{eq:ABCDegParx}. }
+@@ 758 341 0 6
+\delm{
+@@ 758 342 0 9
+}\fix{B'}
+@@ 758 353 0 6
+\delm{
+@@ 758 354 0 9
+}\fix{A'}
+@@ 758 424 0 695
+\fixnote{fix:lem78-case3}{\cref{thm:probabilistic}~(iii) bounds $x_{\bbe(B')}$ and $x_{\bbf(A')}$ for the degree partitioning $(A',B',C')$ of $\delta(S)$, not for the polygon partitioning $(A,B,C)$. Since $B\smallsetminus B'\subseteq C'$ can have weight up to $\eps_{1/1}$, we can have $x_{\bbe(B)} = \eps_{1/2} + \eps_{1/1} > \eps_{1/2}$ and $x_{\bbe(A)} = 1/2 - 2\eps_{1/2} - \eps_{1/1} < 1/2 - 2\eps_{1/2} - x(C)$, so the bounds written for $x_{\bbe(A)}$, $x_{\bbf(B)}$, and $x(D)$ fail. Distinguishing $(A',B',C')$ from $(A,B,C)$ via \cref{rem:poly-and-degree-partition} incurs an extra $2\eps_{1/1}$ loss from $x(C')\le 2\eps_{1/1}+\eps_\eta$, which is absorbed by the $6\eps_{1/2}$ slack.}
+@@ 759 65 0 47
+\fix{ and $M:=\max\{x_{\bbe(A)},x_{\bbf(B)}\}$}
+@@ 766 2 0 6
+\delm{
+@@ 766 137 0 45
+}\fix{= (1+\eps_\eta) p\tau \cdot \frac32 M.}
+@@ 768 1 0 5
+\del{
+@@ 768 123 0 277
+}\fix{Since $A'\subseteq A$, we have $x_{\bbe(A)} \ge x_{\bbe(A')} = x_\bbe - x_{\bbe(B')} - x_{\bbe(C')} \ge \frac12 - 2\eps_{1/2} - 2\eps_{1/1} - \eps_\eta$, and similarly $x_{\bbf(B)} \ge \frac12 - 2\eps_{1/2} - 2\eps_{1/1} - \eps_\eta$, while $M \le \frac12 + \eps_{1/2}$.}
+@@ 770 62 0 6
+\delm{
+@@ 770 117 0 63
+}\fix{\left(\frac32 M + x(\delta^\rightarrow(S)) - x(D)\right)}
+@@ 773 1 0 5
+\del{
+@@ 773 50 0 50
+} \fix{Here $x(D) = x_{\bbe(A)} + x_{\bbf(B)}$, so
+@@ 774 1 0 223
+$$x(D) - \frac32 M = \min\{x_{\bbe(A)},x_{\bbf(B)}\} - \frac12 M \ge \frac14 - \frac52\eps_{1/2} - 2\eps_{1/1} - \eps_\eta \ge \frac14 - 6\eps_{1/2},$$
+using $\eps_{1/1}\le \eps_{1/2}/12$ and $\eps_\eta \le \eps_{1/2}^2$.}
+
+@@ 920 11 2 1
+
+
+@@ 922 22 0 6
+\delm{
+@@ 922 146 0 1
+}
+@@ 923 2 0 6
+\delm{
+@@ 923 116 0 1
+}
+@@ 925 1 0 5
+\del{
+@@ 926 101 3 2
+}
+
+@@ 928 3 0 6
+\delm{
+@@ 928 22 0 1
+}
+@@ 929 3 0 6
+\delm{
+@@ 929 152 0 1
+}
+@@ 930 13 1 5
+\del{
+@@ 931 84 0 1
+}
+@@ 932 3 0 6
+\delm{
+@@ 932 154 0 1
+}
+@@ 933 3 0 6
+\delm{
+@@ 934 15 0 1
+}
+@@ 936 1 0 2748
+\fix{keeping each probability lower bound nonnegative and using the fact that the tree conditioning and $C^\rightarrow_T=0$ can only increase the marginals of edges in $A^\rightarrow$ and $B^\rightarrow$, we have
+\begin{align*}
+\PP{\nu}{A_T^\uparrow=1,B_T^\uparrow=0} &\ge \max\{x(A^\uparrow)-\eps'_M,0\}, &
+\PP{\nu}{A_T^\rightarrow=0,B_T^\rightarrow=1} &\ge \max\{x(B^\rightarrow)-5\eps_\eta,0\}, \\
+\PP{\nu}{A_T^\uparrow=0,B_T^\uparrow=1} &\ge \max\{x(B^\uparrow)-\eps'_M,0\}, &
+\PP{\nu}{A_T^\rightarrow=1,B_T^\rightarrow=0} &\ge \max\{x(A^\rightarrow)-5\eps_\eta,0\}.\fixmark{fix:lem710-prod}
+\end{align*}}%
+\fixnotetext{In the deleted lines, multiplying lower bounds such as $(x(A^\uparrow)-\eps'_M)(\EE{\nu}{B^\rightarrow_T}-\eps_B) \ge (x(A^\uparrow)-\eps'_M)(x(B^\rightarrow)-5\eps_\eta)$ is invalid when $x(A^\uparrow)-\eps'_M < 0$. For example, when $x(A^\uparrow)=x(B^\rightarrow)=0$ and $\EE{\nu}{B^\rightarrow_T}-\eps_B=0$, the left-hand side is $0$ while the right-hand side is $+5\eps'_M\eps_\eta > 0$, and the same sign reversal occurs in the next display when $x(A^\rightarrow)$ is near $0$ or $1$. Truncating each probability bound at $0$ and applying $\max\{u-c,0\}\max\{v-d,0\}\ge uv-cv-du$ avoids multiplying by negative factors and recovers the stated $-2\eps_M-17\eps_\eta$ error.}%
+\fix{For any $u,v,c,d\ge 0$, we have $\max\{u-c,0\}\max\{v-d,0\} \ge uv - cv - du$ (since the right-hand side is at most $0$ whenever $u<c$ or $v<d$, and $(u-c)(v-d) = uv-cv-du+cd \ge uv-cv-du$ otherwise). Applying this to both products gives
+$$\PP{\nu}{A_T=B_T=1} \ge x(A^\uparrow)x(B^\rightarrow) + x(B^\uparrow)x(A^\rightarrow) - \eps'_M(x(A^\rightarrow)+x(B^\rightarrow)) - 5\eps_\eta(x(A^\uparrow)+x(B^\uparrow)).$$
+Let $a := x(A^\rightarrow) \in [0, 1+\eps_\eta]$. Using $x(A^\uparrow)+x(B^\uparrow)\le 1+\eps_\eta$, $x(A^\rightarrow)+x(B^\rightarrow)\le 1+2\eps_\eta$, $x(A^\uparrow)\ge 1-a-\eps_\eta$, $x(B^\rightarrow)\ge 1-a-2\eps_\eta$, and $x(B^\uparrow)\ge 1-\eps_\eta-x(B^\rightarrow) \ge a-3\eps_\eta$, we obtain $x(B^\uparrow)a \ge a^2 - 3\eps_\eta a$. For $x(A^\uparrow)x(B^\rightarrow)$, if $a\le 1$ then the same inequality applied to $u=v=1-a\ge 0$ gives $x(A^\uparrow)x(B^\rightarrow)\ge (1-a)^2 - 3\eps_\eta(1-a)$. If $a>1$ then $(1-a)^2 \le \eps_\eta^2$, so $x(A^\uparrow)x(B^\rightarrow) \ge 0 \ge (1-a)^2 - \eps_\eta^2$ while $3\eps_\eta a \le 3\eps_\eta + 3\eps_\eta^2$. In either case, $x(A^\uparrow)x(B^\rightarrow)+x(B^\uparrow)a \ge (1-a)^2 + a^2 - 3\eps_\eta - 4\eps_\eta^2$, and hence
+\begin{align*}
+\PP{\nu}{A_T=B_T=1} &\ge (1-a)^2 + a^2 - \eps'_M(1+2\eps_\eta) - 5\eps_\eta(1+\eps_\eta) - 3\eps_\eta - 4\eps_\eta^2 \\
+&= (1-a)^2 + a^2 - \eps'_M - 8\eps_\eta - 2\eps'_M\eps_\eta - 9\eps_\eta^2.
+\end{align*}}%
+
+@@ 936 48 0 43
+ \fix{and using $\PP{\nu}{A_T=B_T=1}\le 1$}
+@@ 939 3 0 6
+\delm{
+@@ 939 101 0 77
+} \\
+& \fix{\ge \P{A_T=B_T=1 | C_T=0, \cR_{\hat S}} - (2\eps_\eta + \eps'_M)}
+@@ 940 66 0 6
+\delm{
+@@ 940 68 0 9
+}\fix{13}
+@@ 942 42 0 97
+\fix{(and $2\eps'_M\eps_\eta + 9\eps_\eta^2 = 2\eps_M\eps_\eta + 13\eps_\eta^2 \le 3\eps_\eta$)} 
+@@ 1031 6 0 11
+{\del{\mbox
+@@ 1031 23 0 50
+}\fix{$1-t\le e^{-t}$}\fixmark{fix:lem711-lem222}}
+@@ 1034 1 0 567
+\fixnotetext{In \cref{lem:SR>=}, the threshold must be $k=\lceil p\rceil$, which equals $2$ whenever $p=\EE{\nu}{A^\rightarrow_T}\in(1,1+3\eps_\eta]$, so \cref{lem:SR>=} does not give $\PP{\nu}{A^\rightarrow_T\ge 1} \ge 1-e^{-1+2\eps_\eta}$. Instead, because $\nu$ is strongly Rayleigh, $A^\rightarrow_T$ has the law of a sum of independent Bernoulli random variables with means $p_i$ summing to $p\ge 1-2\eps_\eta$, so $\PP{\nu}{A^\rightarrow_T\ge 1} = 1-\prod_i(1-p_i) \ge 1-e^{-p} \ge 1-e^{-1+2\eps_\eta}$ by $1-t\le e^{-t}$ (and likewise for $B^\rightarrow_T$).}
+
+@@ 1045 1 0 5
+\del{
+@@ 1045 4 0 6
+\mbox{
+@@ 1045 26 0 1
+}
+@@ 1045 27 0 1281
+} \fix{For $W\in\{u_{i-1},u_i,u_{i-1}\cup u_i\}$, every tree in the support of $\nu$ has at most $|W|-1$ edges in $E(W)$, so $\PP{\nu}{W\text{ not a tree}} \le (|W|-1)-\EE{\nu}{E(W)_T}$. Under $\nu$ (where $\hat{S}$ is a tree and $C^\rightarrow_T=0$), negative association gives $\EE{\nu}{E(u_{i-1})_T} \ge x(E(u_{i-1})) \ge |u_{i-1}|-1-\eps_\eta/2$ (and similarly for $u_i$), while $\EE{\nu}{E(u_{i-1}\cup u_i)_T} = \EE{\nu}{(E(u_{i-1}\cup u_i)\smallsetminus C^\rightarrow)_T} \ge x(E(u_{i-1}\cup u_i)) - x(C^\rightarrow) \ge |u_{i-1}\cup u_i|-1-3\eps_\eta$ (using $x(\delta(u_{i-1}\cup u_i)) \le 2+4\eps_\eta$ and $x(C^\rightarrow)\le\eps_\eta$). By a union bound, $u_{i-1}$, $u_i$, and $u_{i-1}\cup u_i$ are simultaneously trees with probability at least $1-4\eps_\eta$, so}\fixnote{fix:lem711-cor224}{\cref{lem:treeoneedge} is proved for the unconditioned spanning-tree distribution $\mu$ using the vertex degrees $x(\delta(v))=2$, so it does not apply directly to the conditioned measure $\nu = (\mu \mid C_T=0, \cR_{\hat{S}})$. Estimating $\PP{\nu}{W\text{ not a tree}}$ directly from $(|W|-1)-\EE{\nu}{E(W)_T}$ for $W\in\{u_{i-1},u_i,u_{i-1}\cup u_i\}$ via negative association under tree conditioning and deletion of $C^\rightarrow$ recovers the same $1-4\eps_\eta$ bound.}
+=== polygons.tex 18d6190a6e60f61ad240638ad476212490c2833a06a1d2d0d1a71cbd3881e98b 2bcfc5a72eb53536ab9bd0175ddaa1d8c7d80e012962f51b826de3283d810889
+@@ 730 24 0 12
+\fix{\in\cR}
+@@ 730 56 0 41
+\fix{both contain $a_{r(L)-1}$ and thus }
+@@ 730 90 0 45
+\fix{by \cref{lem:same-hieararchy-no-cross} }
+@@ 730 102 0 5
+\del{
+@@ 730 183 0 94
+}\fix{contains the other; let $R^* \in \{R,R'\}$ be the larger cut (so $R,R' \subseteq R^*$).}
+@@ 731 27 0 6
+\delm{
+@@ 731 29 0 10
+}\fix{R^*}
+@@ 731 43 0 19
+\fix{on the right }
+@@ 731 68 0 6
+\delm{
+@@ 731 70 0 10
+}\fix{R^*}
+@@ 731 88 0 86
+\fix{, while $R \subseteq R^*$ gives $\ell(R^*) \le \ell(R) < r(A) < r(R) \le r(R^*)$}
+@@ 731 90 0 5
+\del{
+@@ 731 154 0 10
+}\fix{Thus
+@@ 731 155 0 30
+either $\ell(R^*) = \ell(A)$ (
+@@ 731 157 0 141
+ $A \subseteq R^*$ and $A \cup R^* = R^*$) or $\ell(A) < \ell(R^*) < r(A) < r(R^*)$ (so $A$ and $R^*$ cross), and by \cref{lem:cutdecrement}}
+@@ 731 187 0 6
+\delm{
+@@ 731 188 0 10
+}\fix{R^*}
+@@ 731 203 0 59
+ \fix{with $A \cup R^* = \{a_{i+2}, \dots, a_{r(R^*)-1}\}$}
+@@ 732 17 0 6
+\delm{
+@@ 732 19 0 23
+}\fix{R' \subseteq R^*}
+@@ 732 48 0 154
+\fix{, we have $r(R^*) \ge r(R') > r(L') \ge r(L) \ge r(A) > i+2 > i \ge \ell(L')$, so $A \cup R^*$ crosses $L'$ on the right. By \cref{lem:cutdecrement}}
+@@ 732 94 0 6
+\delm{
+@@ 732 95 0 10
+}\fix{R^*}
+@@ 732 144 0 6
+\delm{
+@@ 732 145 0 10
+}\fix{R^*}
+@@ 732 146 0 41
+ \fix{= \{a_{\ell(L')}, \dots, a_{i+1}\}}
+@@ 732 167 0 713
+\fixnote{fix:lem418-case1}{The cuts $R$ and $R'$ are not symmetric ($R$ crosses $A$ and $L$, while $R'$ crosses $L$ and $L'$), so one cannot assume $R'$ is an ancestor of $R$: for $m=9$ and $i=1$, the polygon $L'=[1,7)$, $L=[2,6)$, $A=[3,5)$, $R'=[5,8)$, $R=[4,9)$ has $R' \subset R$ and $R' \cap A = \emptyset$. Conversely, switching back to $A \cup R$ at the end fails when $R \subset R'$ and $r(R) < r(L')$, as in $L'=[1,8)$, $L=[2,6)$, $A=[3,5)$, $R=[4,7)$, $R'=[3,9)$, where $L' \smallsetminus (A \cup R) = \{a_1, a_2, a_7\}$ is disconnected. Letting $R^* \in \{R,R'\}$ be the larger cut gives both $\ell(R^*) < r(A)$ and $r(R^*) > r(L')$, so $L' \smallsetminus (A \cup R^*)$ is always the desired interval.}
+@@ 802 76 0 26
+\fix{$\eta < 1/100$, and }
+@@ 802 92 0 341
+\fixnote{fix:thm424-eta}{The proof of \cref{thm:crossed-one-side} fixes $s^*_{e^*_i} = 2.05\decrease$ and relies on $\eta < 1/100$ to conclude $-(2+2\eta)\decrease + 2.05\decrease \ge 0$, which fails for $\eta > 1/40$. Every use of \cref{thm:crossed-one-side} in the paper (in \cref{lem:beforetechnicalthm}) has $\eta \le 10^{-12} < 1/100$.}
+@@ 806 19 0 5
+\del{
+@@ 806 24 0 17
+}\fix{left-happy}
+@@ 806 39 0 15
+\fix{leftmost }
+@@ 806 43 0 23
+\fix{or leftmost atom }
+@@ 806 59 0 7
+\fix{,}
+@@ 806 133 0 20
+\fix{; symmetrically
+@@ 806 134 0 647
+ if $u$ is right-happy, the same holds for any rightmost cut or rightmost atom $S \in {\cal C}'$},\fixnote{fix:thm424-happy}{Requiring $u$ to be happy ($A_T$ and $B_T$ both odd, $C_T = 0$) is too weak for Type~4 and Type~5 of the proof of \cref{lem:beforetechnicalthm}. When $A_T = 1$, $B_T = 0$, and $C_T = 0$, the polygon $u$ is left-happy but not happy, so neither \cref{thm:payment-main}(iii) nor the printed bullet covers an odd leftmost cut or atom $S \in {\cal C}'$. Separating left-happy polygons on leftmost cuts/atoms and right-happy polygons on rightmost cuts/atoms matches what the proof of \cref{thm:crossed-one-side} already proves.}
+@@ 817 78 0 29
+\fix{with $14\eta \le 0.05$ }
+@@ 823 336 0 6
+\delm{
+@@ 823 337 0 9
+}\fix{14}
+@@ 823 382 0 26
+ \fix{(using $14\eta \le 0
+@@ 823 383 0 647
+05$)}.\fixnote{fix:lem425-eta}{Because \cref{lem:trianglereduction} assumes only that $X, Y, S$ are $\eps_\eta$-near minimum cuts of $x$ (with $\eps_\eta = 14\eta$), the bound $s_e \ge -\decrease x_e$ gives $s(\delta(X)) \ge -(2+14\eta)\decrease$, not $-(2+2\eta)\decrease$. Under $\eta < 1/100$, the sum $-(2+14\eta)\decrease + 2.05\decrease$ is negative for $\eta \in (1/280, 1/100)$ (for example $-0.076\decrease$ at $\eta = 0.009$). Tightening the range to $14\eta \le 0.05$ gives $-(2+14\eta)\decrease + 2.05\decrease \ge 0$ directly, and the sole use of \cref{lem:trianglereduction} in \cref{lem:beforetechnicalthm} has $\eta \le 10^{-12}$.}
+@@ 826 78 0 6
+delm{\
+@@ 826 89 0 22
+}\fix{14\eta \le 0.05}
+@@ 1119 41 0 5
+\del{
+@@ 1119 48 0 13
+}\fix{vector}
+@@ 1119 78 0 6
+\fix{,
+@@ 1119 79 0 29
+the $s^*$ vectors from} \del{
+@@ 1119 83 0 1
+}
+@@ 1119 110 0 121
+ \fix{over all non-triangle polygon cuts, and the $s^*$ vectors from \cref{lem:trianglereduction} over all triangle cuts}
+@@ 1119 111 0 458
+\fixnote{fix:thm46-sstar}{The proof invokes \cref{lem:trianglereduction} in Type~5 and uses the bound over all polygons and triangles in the next sentence, so $s^*$ must sum over all non-triangle polygons (\cref{thm:crossed-one-side}) and all triangles (\cref{lem:trianglereduction}). Because each OPT edge is interior to at most one polygon or triangle and $87 \le 181$, the bound $\E{s^*_{e^*}} \le (37 + 181)\eta\decrease = 218\eta\decrease$ still holds.}
+@@ 1126 41 0 5
+\del{
+@@ 1126 42 0 8
+}\fix{5}
+@@ 1126 58 0 86
+\fixnote{fix:thm46-groups}{The proof lists five types of cuts (Types~1--5), not four.}
+@@ 1130 53 0 57
+\fix{$S$ is the root $V \smallsetminus \{u_0, v_0\}$ or }
+@@ 1130 83 2 245
+\fix{If $S = V \smallsetminus \{u_0, v_0\}$, then $\delta(S)_T = \delta(u_0)_T + \delta(v_0)_T = 2$ with probability $1$ (since $x(\delta(u_0)) = x(\delta(v_0)) = 1$ and $e_0 \notin E$), so $\delta(S)_T$ is never odd. Otherwise, }\del{B}\fix{b}y
+@@ 1130 162 0 494
+\fixnote{fix:thm46-root}{The root cut $S = V \smallsetminus \{u_0, v_0\}$ always lies in $\cH$ and is a $0$-near minimum cut of $z$ (since $z(\delta(\{u_0, v_0\})) = 2$), yet $\p(S)$ is undefined for the root, so neither Type~2 as written nor \cref{thm:payment-main}(iv) covers it. Because every spanning tree in the support of $\mu$ has $\delta(u_0)_T = \delta(v_0)_T = 1$ and $e_0 \notin E$, we have $\delta(S)_T = 2$ with probability $1$, so condition~(ii) holds vacuously for the root cut.}
+=== preliminaries.tex 7182012da42c78bfb8d502d210ebb2eb1d96874d784736fc9efc50756d5eb41e 067071054c55f49fa7b70c9592ec993887bd52be315c31c9b8f2ba7e60d0b3e1
+@@ 375 80 0 5
+\del{
+@@ 375 83 0 18
+}\fix{There exist}
+@@ 375 99 0 5
+\del{
+@@ 375 106 0 8
+}\fix{,}
+@@ 375 187 0 15
+\fix{\in [0,1]}
+@@ 375 210 0 6
+\delm{
+@@ 375 213 0 10
+}\fix{p_i}
+@@ 375 218 0 7
+\fix{,}
+@@ 375 224 9 15
+minimize\del{s}
+@@ 375 238 9 15
+maximize\del{s}
+@@ 377 28 0 5
+\del{
+@@ 377 35 0 19
+}\fix{ and satisfy}
+@@ 377 82 0 515
+\fixnote{fix:thm215-exists}{The printed statement claims that every minimizer or maximizer has entries in $\{0,x,1\}$, which is false whenever the extremum is not unique: for $g(k) = \mathbf{1}_{k=0}$, $n=3$, and $q=2$, the probabilities $(1, 1/4, 3/4)$ attain the global minimum $0$ yet have two distinct values in $(0,1)$ (and the sum misprints $p_n$ for $p_i$). Corollary~2.1 of~\cite{Hoe56} gives the existence of a minimizer and a maximizer of this form, which is all that every application in the paper uses.}
+@@ 377 160 0 24
+\fix{ (with $m > \ell$)}
+@@ 427 26 0 18
+\fix{nonnegative }
+@@ 427 46 0 29
+ \fix{with no internal zeros}
+@@ 427 60 0 39
+\fix{$0 \le i < n$ with $p_i > 0$}\del{
+@@ 427 63 0 1
+}
+@@ 427 117 0 500
+\fixnote{fix:lem218-hyp}{All three added hypotheses are necessary: without $p_i > 0$, even the $BS(2)$ law $p = (0,0,1)$ at $i=0$, $\gamma=1/2$ violates both bounds ($1 > 0$ and $2 > 0$); without no internal zeros, $p = (1/6, 0, 0, 5/6)$ violates both bounds; and without nonnegativity, $p = (1, -1, 1)$ violates both bounds. Every use of \cref{lem:logconcaveexpecation} in the paper applies it to a nonnegative, zero-free Bernoulli-sum or strongly Rayleigh rank sequence at an index with $p_i > 0$.}
+@@ 429 61 0 25
+\fix{i \le k \le n}\delm{
+@@ 429 68 0 1
+}
+@@ 434 37 0 6
+\fix{,
+@@ 434 38 2 4
+$p_i
+@@ 434 41 3 1
+>
+@@ 434 45 5 361
+0$ and $0 \le p_{i+1} \le \gamma p_i$ imply $\gamma \ge 0$, and by induction $p_{j+1} \le \gamma p_j$ for all $i \le j < n$: if $p_j = 0$, then $p_i > 0$ and no internal zeros force $p_{j+1} = 0$, while if $p_j > 0$ (so $p_{j-1} > 0$), then $p_{j-1} p_{j+1} \le p_j^2 \le \gamma p_{j-1} p_j$ gives $p_{j+1} \le \gamma p_j$ (when all terms are positive, this is}
+@@ 437 1 0 14
+\fix{). }\del{
+@@ 437 56 0 39
+}\fix{Hence $p_{k+d} \le \gamma^d p_k$ 
+@@ 437 65 0 79
+i \le k \le n$ and $0 \le d \le n - k$, and in particular }for all $\fix{1\le }
+@@ 437 66 0 6
+\delm{
+@@ 437 72 0 14
+}\fix{\le n-i}
+@@ 459 16 0 12
+\fix{1\leq }
+@@ 459 43 0 274
+\fixnote{fix:fact220-k}{Without $1 \le k$, the inequality fails at $k=0$, $p=-1$, and $t=1$, where the left-hand side is $(1 - (-1)/1)^1 = 2 < e = e^{-(-1)}$. Every use of \cref{fact:1-pm^m} in the paper (inside \cref{thm:rayleigh_expectconstprob}) satisfies $1 \le k < t$.}
+@@ 501 20 2 124
+\fix{since none of the $n$ Bernoullis has success probability $1$, we have $p/n < 1$, hence $n > p > k$ and $n \ge k+1$. As}
+@@ 501 28 0 7
+\fix{,}
+@@ 503 85 0 6
+delm{\
+@@ 503 175 0 1
+}
+@@ 503 176 0 4
+\\
+&
+@@ 503 203 0 53
+\fix{\ge \Poi(p,k)\left(1-\frac{p}{k+1}\right)^{p-k}}
+@@ 505 1 0 5
+\del{
+@@ 505 14 0 991
+ \mbox{\cref{fact:1-pm^m}} in the last inequality.}\fix{where the last inequality uses $n \ge k+1$, and the first follows from $\prod_{i=1}^{k-1} (1-i/n)(1-p/n)^{n-p} \ge e^{-p}$. To prove this bound, define $f(t) = \sum_{i=1}^{k-1} \ln(1-i/t) + (t-p)\ln(1-p/t)$ for real $t > p$. Differentiating gives
+$$f'(t) = \sum_{i=1}^{k-1} \frac{i}{t(t-i)} + \ln\!\left(1-\frac{p}{t}\right) + \frac{p}{t}.$$
+Since $s \mapsto \frac{s}{t(t-s)}$ is increasing on $[0,k]$, we have $\sum_{i=1}^{k-1} \frac{i}{t(t-i)} \le \int_0^k \frac{s}{t(t-s)}\,ds = -\frac{k}{t} - \ln(1-k/t)$. Combining terms and using $\ln(1-u) \le -u$ for $u = \frac{p-k}{t-k} \in (0,1)$ yields
+$$f'(t) \le \frac{p-k}{t} + \ln\!\left(\frac{1-p/t}{1-k/t}\right) = \frac{p-k}{t} + \ln\!\left(1-\frac{p-k}{t-k}\right) \le \frac{p-k}{t} - \frac{p-k}{t-k} \le 0.$$
+Thus $f$ is nonincreasing on $(p,\infty)$, and since $\lim_{t\to\infty} f(t) = -p$, we obtain $f(n) \ge -p$, as required.}\fixnote{fix:lem221-case}{The printed proof applies
+@@ 505 34 2 243
+to $\prod_{i=1}^{k-1}(1-i/n)(1-p/n)^{n-k}$, but \cref{fact:1-pm^m} requires $k-1 \le p \le k$ and fails when $k < p < k+1$: for example, at $k=1$, $p=1.9$, and $n=2$, $\prod_{i=1}^0 (1-i/2)(1-1.9/2)^1 = 0.05 < e^{-1.9} \approx 0.1496$. Keeping
+@@ 505 41 4 10
+unweakened
+@@ 505 46 10 145
+factor $(1-p/n)^{n-p}$ and using monotonicity of $f(t)$ gives the $e^{-p}$ bound directly, and $p/n < 1$ implies $n \ge k+1$ for the final factor
+@@ 505 57 0 1
+}
+=== probabilistic-app.tex 9e8ff9b1be01c6a45afb08d1557740f23fe878170dd3965310c8ae551773cf71 4a7cd2b7d653b154bd8c270ebc68127c9fc6675d501414b2b965f21e3e3e1c6f
+@@ 46 51 0 6
+\delm{
+@@ 46 54 0 39
+}\fix{0.495}\fixmark{fix:lem521-markov}
+@@ 50 1 0 308
+\fixnotetext{Since $\EE{\nu}{A_T+B_T}$ and $\EE{\nu}{V_T}$ can exceed $2$ (up to $2.01$ above), Markov's inequality on $X-1\ge 0$ gives $1-(2.01-1)/2 = 0.495$ rather than $0.5$. With $\eps = 0.39\cdot 0.495 > 0.193$ and $p_m \ge 1-2\eps \ge 0.6$, \cref{lem:SRA=nA} still yields $0.193(1-0.193/0.6) > 0.13$.}
+
+@@ 51 45 0 6
+\delm{
+@@ 51 50 0 38
+}\fix{0.193}\fixref{fix:lem521-markov}
+@@ 79 85 0 6
+\delm{
+@@ 79 98 0 22
+}\fix{2x(C)+\eps_\eta}
+@@ 79 99 0 28
+\\
+&\quad \quad \quad \quad 
+@@ 79 116 0 6
+\delm{
+@@ 79 120 0 12
+}\fix{1.745}
+@@ 83 170 0 21
+\fix{+x(C)+\eps_\eta}
+@@ 83 223 0 289
+\fix{, and for $\EE{\nu}{B_T+V_T}$ (and symmetrically $\EE{\nu}{A_T+V_T}$) we used the joint bound $x(B)+x(C)\le 1+\eps_{1/1}+\eps_\eta$ from the corrected \eqref{eq:ABCDegParx} (see \ref{fix:eq25}), giving $\EE{\nu}{B_T+V_T}\le 3-2\eps_{1/2}+3\eps_{1/1}+4\eps_\eta \le 3-1.745\eps_{1/2}$}
+@@ 86 32 0 6
+delm{\
+@@ 86 40 0 21
+}}\fix{1.74\eps_{1/2}
+@@ 91 61 0 6
+\delm{
+@@ 91 65 0 11
+}\fix{1.74}
+@@ 91 76 0 27
+\fixmark{fix:lem522-markov}
+@@ 91 81 0 5
+{\del
+@@ 91 122 0 30
+\fix{By \cref{thm:hoeffding}}}
+@@ 93 1 0 2228
+\fixnotetext{Markov's inequality does not yield $\PP{\nu}{B_T+V_T\le 2} \ge 1.75\eps_{1/2}$ from $\EE{\nu}{B_T+V_T}\le 3-1.75\eps_{1/2}$: because $B_T+V_T$ can take the values $0$ and $1$, Markov gives only $(1.75/3)\eps_{1/2}$ (attained when $\P{X=0}=(1.75/3)\eps_{1/2}$ and $\P{X=3}=1-(1.75/3)\eps_{1/2}$), which drops the final product below $0.005\eps_{1/2}^2$. In addition, the final product $(0.09\eps_{1/2})\cdot 0.12 \cdot \eps_{1/2} \cdot 0.5 = 0.0054\eps_{1/2}^2$ falls short of the stated $0.006\eps_{1/2}^2$. Applying \cref{thm:hoeffding} to the Bernoulli sums $Y=A_T+B_T+V_T-1$ and $Z=B_T+V_T$ gives $1.74\eps_{1/2}$ for both probabilities, restoring $0.68\eps_{1/2}$ below and raising the final product to $0.009396\eps_{1/2}^2 \ge 0.006\eps_{1/2}^2$.}%
+\fix{To verify the two bounds from \cref{thm:hoeffding}, let $Y := A_T+B_T+V_T-1$ (a Bernoulli sum since $A_T+B_T\ge 1$ under $\nu$) with mean $q \in [1.99, 3-\delta]$ for $\delta := 1.75\eps_{1/2} \le 0.002$. By \cref{thm:hoeffding}, $\P{Y=2}$ is minimized by $\ell\in\{0,1,2\}$ variables equal to $1$ and $m$ equal Bernoullis of probability $x=(q-\ell)/m\in(0,1)$: for $(\ell,m)=(0,2)$ or $(1,1)$ we have $q<2$ and $\P{Y=2}\ge 0.99$; for $(0,3)$, $3(q/3)^2(1-q/3)\ge \delta(1-2\delta/3)$; for $(0,m)$ with $m\ge 4$, $\binom{m}{2}(q/m)^2(1-q/m)^{m-2} > 0.20$; for $(1,2)$, $\frac12(q-1)(3-q)\ge \delta(1-\delta/2)$; for $(1,m)$ with $m\ge 3$, $(q-1)(1-(q-1)/m)^{m-1} > 0.22$; and for $\ell=2$, $(1-x)^m \ge 1-mx = 3-q \ge \delta$. Hence $\PP{\nu}{A_T+B_T+V_T=3} = \P{Y=2} \ge \delta(1-2\delta/3) \ge 1.74\eps_{1/2}$. Similarly, for the Bernoulli sum $Z := B_T+V_T$ with mean $q\le 3-\delta'$ where $\delta' := 1.745\eps_{1/2}$, if $q\le 2.95$ then Markov gives $\P{Z\le 2}\ge 1-q/3\ge 1/60 > 1.74\eps_{1/2}$. If $q\in(2.95, 3-\delta']$, then \cref{thm:hoeffding} gives $\P{Z\le 2}\ge 1-(1-\delta'/3)^3\ge \delta'(1-\delta'/3)$ for $(\ell,m)=(0,3)$, $1-(1-\delta'/2)^2\ge \delta'(1-\delta'/4)$ for $(1,2)$, $(1-x)^m\ge \delta'$ for $\ell=2$, and $\P{Z\le 2}\ge \P{Z=2} > 0.20$ for $(0,m)$ ($m\ge 4$) and $(1,m)$ ($m\ge 3$). Thus $\PP{\nu}{B_T+V_T\le 2}\ge \delta'(1-\delta'/3)\ge 1.74\eps_{1/2}$, and symmetrically $\PP{\nu}{A_T+V_T\le 2}\ge 1.74\eps_{1/2}$.}
+
+@@ 98 43 0 38
+\fix{(1-e^{-0.5})(1.74\eps_{1/2})\ge }
+@@ 105 58 0 10
+fix{1.74}\
+@@ 105 77 0 6
+\delm{
+@@ 105 82 0 12
+}\fix{0.006}
+@@ 147 43 0 1
+&
+@@ 147 92 0 6
+\delm{
+@@ 147 95 0 8
+\fix{\ge
+@@ 147 96 0 31
+1}}\fixmark{fix:lema1-ct0} \\
+&
+@@ 149 1 0 260
+\fixnotetext{The subtracted failure probability is $\P{C_T\ge 1} \le \E{C_T} \le 2\eps_{1/1}+\eps_\eta$, not $\P{C_T=0}$. Conditioning in the order listed above ($u,v$ trees, then $C_T=0$, then $u\cup v$ a tree) keeps the bound valid by negative association.}
+
+@@ 167 107 0 6
+\delm{
+@@ 167 109 0 34
+}\fix{\ge 1}}\fixref{fix:lema1-ct0
+@@ 171 1 0 5
+\del{
+@@ 171 120 0 2689
+}\fix{Let $\tau$ be the SR measure obtained by projecting $\nu$ onto $A\cup B\cup V$ and conditioning on $A_T+B_T+V_T=3$. Since $\bbe_T=1$, $C_T=0$, and $\PP{\nu}{\bbe(B)_T=1}\le 2.01\eps_{1/2}$, we have $\PP{\nu}{A_T\ge 1}\ge \PP{\nu}{\bbe(A)_T=1}\ge 1-2.01\eps_{1/2}\ge 0.99$. Using $x(B)+x(C)\le 1+\eps_{1/1}+\eps_\eta$ (\eqref{eq:ABCDegParx}), we have $\EE{\nu}{B_T}\le x(B)+x(C)+2.01\eps_{1/2}\le 1.004$, so Markov gives $\PP{\nu}{B_T\le 1}\ge 1-1.004/2\ge 0.49$. Also $\EE{\nu}{B_T}\ge x(B)-(1-x_\bbe)-\eps_\eta\ge 0.498$, so \cref{lem:SR>=} gives $\PP{\nu}{B_T\ge 1}\ge 1-e^{-0.498}\ge 0.39$. Next, $\EE{\nu}{A_T}\le x(A)-x_{\bbe(A)}+x(C)+1 \le 1.504$. Applying \cref{thm:hoeffding} to the Bernoulli sum $A_T$ of mean $q\le 1.504$ gives $\PP{\nu}{A_T\le 1}\ge 1-(1.504/2)^2 > 0.434$. Moreover, Markov gives $\PP{\nu}{B_T+V_T\le 2}\ge 1-2.51/3\ge 0.16$, and \cref{lem:SR>=} gives $\PP{\nu}{B_T+V_T\ge 2},\PP{\nu}{A_T+V_T\ge 2}\ge 0.59$ (as in \cref{lem:x_e>=1/2+eps_1/2}). Applying \cref{lem:updowntruncation} under $\nu$ to $(A,B\cup V)$ and $(B,A\cup V)$ yields $\PP{\tau}{A_T\ge 1}\ge 0.99\cdot 0.16\ge 0.15$, $\PP{\tau}{B_T\le 1}\ge 0.49\cdot 0.59\ge 0.289$, $\PP{\tau}{A_T\le 1}\ge 0.434\cdot 0.59\ge 0.256$, and $\PP{\tau}{B_T\ge 1}\ge 0.39\cdot 4.8\eps_{1/2}\ge 1.87\eps_{1/2}$. Applying \cref{lem:updowntruncation} under $\tau$ to $(A,B)$ conditioned on $A_T+B_T=2$ (equivalently $A_T+B_T=2, V_T=1$ under $\nu$) and setting $s_k := \PP{\tau}{A_T=k\mid A_T+B_T=2}$ for $k\in\{0,1,2\}$, we get $s_1+s_2 \ge 0.15\cdot 0.289 \ge 0.043$ and $s_0+s_1 \ge 0.256\cdot 1.87\eps_{1/2} \ge 0.478\eps_{1/2}$. Because $(s_0,s_1,s_2)$ is log-concave ($s_1^2 \ge s_0 s_2$), if $s_1 < 0.47\eps_{1/2}$ then $s_2 \ge 0.043 - 0.47\eps_{1/2} > 0.0425$ (as $\eps_{1/2}\le 0.001$) and $s_0 \le s_1^2/s_2 < 0.006\eps_{1/2}$, contradicting $s_0+s_1\ge 0.478\eps_{1/2}$. Hence $\PP{\nu}{A_T=1\mid A_T+B_T=2, V_T=1} = s_1 \ge 0.47\eps_{1/2}$.}\fixnote{fix:lema1-cond}{The printed inequality $\PP{\nu}{A_T\ge 1\mid A_T+B_T+V_T=3}\ge 3.02$ is impossible for a probability. Even reading $3.02\eps_{1/2}$ and swapping $A$ and $B$, the factor $3.02\eps_{1/2} \approx 0.63\cdot 4.8\eps_{1/2}$ fails because $\EE{\nu}{B_T}$ can be as low as $0.498$, giving only $\PP{\nu}{B_T\ge 1}\ge 1-e^{-0.498}\approx 0.392$ and $\PP{\tau}{B_T\ge 1}\ge 1.88\eps_{1/2}$. Combined with Markov's $\PP{\nu}{A_T\le 1}\ge 0.25$, this yields only $0.0033\eps_{1/2}^2 < 0.005\eps_{1/2}^2$. Sharpening $\PP{\nu}{A_T\le 1}$ to $0.434$ via \cref{thm:hoeffding} and exploiting the asymmetry $\PP{\nu}{A_T\ge 1}\ge 0.99$ via \cref{lem:updowntruncation} and log-concavity gives $\PP{\nu}{A_T=1\mid A_T+B_T=2,V_T=1}\ge 0.47\eps_{1/2}$.}
+@@ 173 37 0 6
+\delm{
+@@ 173 41 0 11
+}\fix{0.47}
+@@ 179 1 0 40
+{\renewcommand{\fixnote}[2]{\fixref{#1}}
+@@ 179 23 0 1
+}
+@@ 196 131 0 17
+fix{\eps_{1/1}+}\
+@@ 196 148 0 6
+\delm{
+@@ 196 151 0 11
+}\fix{8.35}
+@@ 196 162 0 25
+\fixmark{fix:eq25-lem523}
+@@ 198 1 0 517
+\fixnotetext{By the corrected \eqref{eq:ABCDegParx} (see \ref{fix:eq25}), $x(A)+x(C)\le 1+\eps_{1/1}+\eps_\eta$, so $x(A_{-\bbe-\bbf}) = x(A)-x_{\bbe(A)}-x_{\bbf(A)} \le x(A)+x(C)-(x_\bbe-x_{\bbe(B)})-(x_\bbf-x_{\bbf(B)}) \le 4\eps_{1/2}+\eps_{1/1}+\eps_\eta$. Dividing by $0.49$ (using $12\eps_{1/1}\le \eps_{1/2}$ and $\eps_\eta\le \eps_{1/2}^2$) gives at most $8.35\eps_{1/2}$, raising the upper bound on $\E{U_T+(A_{-\bbe})_T\mid \bbf\notin T,u,v,w\text{ tree}}$ from $1.91$ to $1.915$ at $\eps_{1/2}\le 0.001$.}
+
+@@ 201 60 0 6
+\delm{
+@@ 201 64 0 12
+}\fix{1.915}
+@@ 202 19 0 11
+del{\mbox{\
+@@ 202 52 0 466
+}}}\fix{\cref{thm:hoeffding}}\fixnote{fix:lem523-lem221}{\cref{thm:rayleigh_expectconstprob} at $k=1$ (with $\ell=0$) gives only $0.49\cdot\Poi(q,1)(1-q/2)^{q-1} < 0.0083 < 0.01$ at $q=1.91$ (and $<0.0077$ at $q=1.915$), though that still exceeds $5\eps_{1/2}$ for \cref{lem:<=1211good}. Applying \cref{thm:hoeffding} to the Bernoulli sum $U_T+(A_{-\bbe})_T$ gives $0.49(1-(1.915/2)^2) > 0.04 \ge 0.01$ (and Markov's inequality alone gives $0.49(1-1.915/2) > 0.02$).
+@@ 234 11 0 5
+\del{
+@@ 234 57 0 489
+}\fix{$u,v$ to be trees, then $C_T=0$, then $u\cup v$ to be a tree}\fixnote{fix:lem524-ct0}{In the conditioning order $u,v$ trees, then $C_T=0$, then $u\cup v$ a tree, the failure probability subtracted below is $\P{C_T\ge 1} \le 2\eps_{1/1}+\eps_\eta$ (not $\P{C_T=0}$), and conditioning on $u\cup v$ being a tree last can only increase $\PP{\nu}{X_T+Y_T\le 2}$ by negative association. Also, the hypothesis $12\eps_{1/1}\le \eps_{1/2}$ was printed reversed as $\eps_{1/1}<12\eps_{1/2}$.}
+@@ 239 77 0 6
+\delm{
+@@ 239 79 0 35
+}\fix{\ge 1}}\fixref{fix:lem524-ct0
+@@ 240 17 0 6
+delm{\
+@@ 240 39 0 1
+}
+@@ 240 40 0 57
+ $\fix{12\eps_{1/1}\le\eps_{1/2}}$\fixref{fix:lem524-ct0}
+@@ 296 1 0 40
+{\renewcommand{\fixnote}[2]{\fixref{#1}}
+@@ 296 15 0 1
+}
+@@ 387 1 0 3491
+\fix{Set $\eps := 20\eps_{1/2} \le 0.004$, $A'' := A\smallsetminus(\bbe\cup\bbf)$, and $B'' := B\smallsetminus(\bbe\cup\bbf)$. Suppose first that $\E{Z_T\mid u,v,w\text{ trees}} \ge 1-3\eps$. We condition in four steps: (1) $u,v,w$ are trees (probability $\ge 1-\frac32\eps_\eta$), (2) $u\cup w$ is a tree, equivalently $Z_T=1$ (conditional probability $\ge 1-3\eps$), (3) $(C\cup\bbe(B))_T=0$ (conditional probability $\ge 1-0.06\eps$, since steps~(1)--(2) do not increase marginals of $C\cup\bbe(B)$ and $x(C)+x_{\bbe(B)}\le 2\eps_{1/1}+\eps_\eta+\eps_{1/2}\le 0.06\eps$), and (4) $u\cup v$ is a tree, equivalently $\bbe(A)_T=1$ (conditional probability $\ge x_{\bbe(A)}-\frac32\eps_\eta-3\eps \ge 0.487$). Let $\cE'$ be the conjunction of these four events. Then $\P{\cE'} \ge (1-\frac32\eps_\eta)(1-3\eps)(1-0.06\eps)(0.487) \ge 0.48$, and $\mu\mid\cE'$ is a strongly Rayleigh spanning-tree distribution because each step is a tree conditioning or an edge deletion (\cref{sec:SRdistns}). Under $\cE'$, since $u\cup w$ and $u\cup v$ are trees, acyclicity forces $\bbf_T=0$ (preventing a cycle through $u,v,w$), so $(A_{-\bbe})_T=A''_T$ and $(B_{-\bbf})_T=B''_T$. Moreover, steps~(1), (2), and~(4) cannot increase marginals of $A''$ and $B''$, while step~(3) increases them by at most $0.06\eps$. Using $x(A''),x(B'') \le (1+\eps_{1/1}+\eps_\eta)-(1/2-2\eps_{1/2}-2\eps_{1/1}-\eps_\eta) \le 0.501$ (by the corrected \eqref{eq:ABCDegParx}), we get $\E{A''_T\mid\cE'},\E{B''_T\mid\cE'}\le 0.51$, so Markov gives $\P{B''_T=0\mid\cE'}\ge 0.49$. To lower-bound $\E{A''_T\mid\cE'}$, let $U':=U\smallsetminus Z$. Under $Z_T=1$, the event $U_T+(A_{-\bbe})_T=2$ is equivalent to $U'_T+(A_{-\bbe})_T=1$ before step~(4) (where the cumulative conditioning probability is $\ge 0.987$) and to $U'_T+A''_T=1$ after step~(4) (where $\P{\cE'}\ge 0.48$). By \eqref{eq:211-bad}, this holds with probability $\ge 1-1.02\eps$ before step~(4) and $\ge 1-2.1\eps$ after step~(4), so \cref{cor:logconcaveexpecation} with $k=1$ gives $\E{U'_T+A''_T}\le \E{U'_T+(A_{-\bbe})_T}\le 1+4.08\eps$ before step~(4) and $\E{U'_T+A''_T\mid\cE'}\ge 1-2.1\eps$ after step~(4). Since step~(4) cannot increase $\E{U'_T}$, we get $\E{A''_T\mid\cE'} \ge x(A'') - \frac32\eps_\eta - 3\eps - 6.18\eps \ge 0.33$ (using $x(A'')\ge (1-\eps_{1/1})-(1/2+\eps_{1/2})-\eps_{1/2}\ge 0.499$). Conditioning $\mu\mid\cE'$ further on $B''_T=0$ yields $\E{A''_T\mid\cE',B''_T=0}\in[0.33, 0.51+0.51]=[0.33,1.02]$, so \cref{thm:rayleigh_expectconstprob} and \cref{thm:hoeffding} give $\P{A''_T=1\mid\cE',B''_T=0}\ge 0.33e^{-0.33}\ge 0.237$. Whenever $\cE'$, $B''_T=0$, $A''_T=1$, $U_T+(A_{-\bbe})_T=2$, and $W_T+(B_{-\bbf})_T=2$ all hold, we have $\delta(u)_T=\delta(v)_T=\delta(w)_T=2$, so $\bbe,\bbf$ are 2-2-2 happy. By a union bound with \eqref{eq:211-bad}, $\P{\bbe,\bbf\text{ 2-2-2 happy}} \ge \P{\cE',B''_T=0,A''_T=1} - 2\eps \ge (0.48)(0.49)(0.237) - 2\eps \ge 0.047 > 0.01$.}\fixnote{fix:lem527-largez}{Claim~A.2 yields $\E{Z_T\mid u,v,w\text{ trees}} \le 3\eps$ or $\ge 1-3\eps$, and the paper omits the second case with a single sentence. That case does not follow by symmetry: one must condition on the upward tree event $u\cup w$ being a tree ($Z_T=1$) instead of $Z_T=0$, observe that $u\cup w$ and $u\cup v$ being trees automatically forces $\bbf_T=0$ by acyclicity (removing the $\bbf\notin T$ conditioning step), and apply \cref{cor:logconcaveexpecation} at $k=1$ rather than $k=2$. The full proof of this case is supplied here.}
+
+@@ 387 65 0 6
+\delm{
+@@ 387 66 0 10
+}\fix{\le}
+@@ 387 74 0 5
+\del{
+@@ 387 166 0 1
+}
+@@ 391 16 0 17
+
+\begin{aligned}
+
+@@ 391 23 0 1
+&
+@@ 391 31 0 6
+\delm{
+@@ 391 32 0 15
+}\fix{\tfrac32}
+@@ 391 84 0 6
+\delm{
+@@ 391 101 0 1
+}
+@@ 391 102 0 36
+\\
+&\quad \cdot \fix{(1/2-3.11\eps)}
+@@ 391 109 0 6
+\delm{
+@@ 391 120 0 48
+}\fix{2\eps_{1/2}-2\eps_{1/1}-\tfrac52\eps_\eta}
+@@ 391 126 0 6
+\delm{
+@@ 391 138 0 11
+}\fix{0.24}
+@@ 392 1 0 14
+\end{aligned}
+
+@@ 395 17 0 5
+\del{
+@@ 395 80 0 66
+}\fix{each conditioning in $\cE$ is either a tree conditioning ($u
+@@ 395 81 2 286
+v,w$ trees, and $u\cup v$ tree once $u,v$ are trees and $(C\cup\bbe(B))_T=0$) or conditioning individual edges out ($g\notin T$ for each $g\in Z\cup C\cup\bbe(B)\cup\bbf$), which preserve $\lambda$-uniform and hence strongly Rayleigh spanning-tree distributions (\cref{sec:SRdistns})}, 
+@@ 395 116 0 642
+\fixnote{fix:lem527-sr}{Conditioning a strongly Rayleigh distribution on an arbitrary upward or downward event does not preserve the strongly Rayleigh property. For three independent fair coins (uniform on $2^{[3]}$), conditioning on the upward event $\{|S|\ge 1\}$ gives diagonal generating polynomial $\frac17 z(z^2+3z+3)$, which vanishes at $z=(-3+i\sqrt{3})/2$ in the upper half-plane, and conditioning on $\{|S|\le 2\}$ vanishes at $(-3+i\sqrt{3})/6$. Here $\mu\mid\cE$ is strongly Rayleigh because every conditioning step is a tree conditioning or an edge deletion, both of which preserve strongly Rayleigh spanning-tree distributions.}
+@@ 405 58 0 6
+\delm{
+@@ 405 112 0 60
+}\fix{3.06\eps + 12.54\eps \leq 0.57}\fixmark{fix:lem527-b0}
+@@ 408 1 0 860
+\fixnotetext{From the printed bound $\E{(B_{-\bbf})_T\mid\cE}\le 0.66$, no bound on Bernoulli sums can yield $\P{(B_{-\bbf})_T=0\mid\cE}\ge 0.39$, because a single $\mathrm{Ber}(0.66)$ variable has $\P{X=0}=0.34$. Using $0.34$ with $\P{\cE}\ge 0.22$ gives $0.22\cdot 0.34\cdot 0.237 - 2\eps = 0.00973 < 0.01$. In addition, the penultimate display divides $5\eps$ from \eqref{eq:211-badcE} (which already divided $\eps$ by $\P{\cE}\ge 1/5$) by the unconditional probability $0.019$, dividing by $\P{\cE}$ twice and yielding $1-5\eps/0.019 < 0$. Tracking the cumulative conditioning probabilities at each intermediate step tightens $\P{\cE}\ge 0.24$ and $\E{(B_{-\bbf})_T\mid\cE}\le 0.57$, so Markov gives $\P{(B_{-\bbf})_T=0\mid\cE}\ge 0.43$, and an unconditional union bound with \eqref{eq:211-bad} yields $0.24\cdot 0.43\cdot 0.237 - 2\eps > 0.016 > 0.01$.}%
+
+@@ 408 18 0 6
+\delm{
+@@ 408 19 0 10
+}\fix{\le}
+@@ 410 107 0 1668
+\fix{Let $\mu_1 = (\mu\mid u,v,w\text{ trees})$, $\mu_2 = (\mu_1\mid (Z\cup C\cup\bbe(B))_T=0)$, $\mu_3 = (\mu_2\mid\bbf_T=0)$, and $\mu_4 = (\mu_3\mid u\cup v\text{ tree}) = (\mu\mid\cE)$, and note $(B_{-\bbf})_T = B''_T$ under $\mu_2,\mu_3,\mu_4$ and $(A_{-\bbe})_T = A''_T$ under $\mu_3,\mu_4$. The events $Z_T=C_T=\bbe(B)_T=0$ increase marginals by at most $3\eps+2\eps_{1/1}+\eps_\eta+\eps_{1/2} \le 3.06\eps$, and $\mu_2$ conditions on an event of probability $\ge (1-\frac32\eps_\eta)(1-3.06\eps)\ge 0.987$. Conditioning further on $\bbf_T=0$ gives cumulative probability $\ge 0.987(1/2-3.11\eps)\ge 0.481$ (and conditioning on $u\cup v$ tree gives $\P{\cE}\ge 0.481\cdot 0.4995 \ge 0.24$). By \eqref{eq:211-bad}, the event $(W\smallsetminus Z)_T+B''_T=2$ holds with probability $\ge 1-\eps/0.987 \ge 1-1.02\eps$ under $\mu_2$ and $\ge 1-\eps/0.481 \ge 1-2.1\eps$ under $\mu_3$. By \cref{cor:logconcaveexpecation} ($k=2$), $\E{(W\smallsetminus Z)_T+B''_T\mid\mu_2}\ge 2(1-1.02\eps)=2-2.04\eps$ and $\E{(W\smallsetminus Z)_T+B''_T\mid\mu_3}\le 2(1+2.1\eps)+3(2.1\eps)=2+10.5\eps$. Since $\bbf_T=0$ cannot decrease $\E{(W\smallsetminus Z)_T}$, it increases $\E{B''_T}$ by at most $(10.5+2.04)\eps=12.54\eps$, and conditioning on $u\cup v$ being a tree cannot increase $\E{B''_T}$. Using $x(B'')\le 0.501$ gives $\E{B''_T\mid\cE} \le 0.501 + 15.6\eps \le 0.57$, proving \eqref{eq:BTcondcE}. By the same argument on $(U\smallsetminus Z)_T+(A_{-\bbe})_T$ under $\mu_2$ and $(U\smallsetminus Z)_T+A''_T$ under $\mu_3$ (noting $\E{\bbf(A)_T\mid\mu_2}\le x_{\bbf(A)}+3.06\eps\le 3.11\eps$), we obtain $\E{A''_T\mid\cE}\le 0.501 + 3.06\eps + 15.65\eps \le 0.58$.}%
+\del{
+@@ 413 64 0 1
+}
+@@ 415 1 575 0
+
+@@ 424 41 0 6
+\delm{
+@@ 424 61 0 35
+}\fix{\tfrac32\eps_\eta - 18.9\eps}
+@@ 425 121 0 5
+\del{
+@@ 425 297 0 456
+}\fix{the event $(U\smallsetminus Z)_T+A''_T=2$ holds with probability $\ge 1-2.1\eps$ under $\mu_3$ and $\ge 1-\eps/0.24\ge 1-4.2\eps$ under $\mu_4$, so \cref{cor:logconcaveexpecation} ($k=2$) gives $\E{(U\smallsetminus Z)_T+A''_T\mid\mu_3}\le 2+10.5\eps$ and $\E{(U\smallsetminus Z)_T+A''_T\mid\mu_4}\ge 2-8.4\eps$. Since conditioning on $u\cup v$ being a tree cannot increase $\E{(U\smallsetminus Z)_T}$, it decreases $\E{A''_T}$ by at most $18.9\eps$.}
+@@ 429 85 0 6
+\delm{
+@@ 429 104 0 35
+}\fix{0.58 + 0.57 = 1.15 \leq 1.32}
+@@ 434 12 0 5
+\del{
+@@ 434 15 0 6
+\mbox{
+@@ 434 49 0 97
+}}}\fix{using $\P{\cE}\ge 0.24$ and Markov's bound $\P{(B_{-\bbf})_T=0\mid\cE}\ge 1-0.57 = 0.43$,
+@@ 435 50 0 6
+\delm{
+@@ 435 54 0 11
+}\fix{0.24}
+@@ 435 56 0 6
+\delm{
+@@ 435 60 0 11
+}\fix{0.43}
+@@ 435 62 0 6
+\delm{
+@@ 435 66 0 12
+}\fix{0.237}
+@@ 435 71 2 7
+ \delm{
+@@ 435 78 0 13
+}\fix{0.0244}
+@@ 436 1 0 5
+\del{
+@@ 436 16 0 6
+\mbox{
+@@ 436 36 0 2
+}}
+@@ 437 4 0 6
+\delm{
+@@ 437 118 0 1
+}
+@@ 438 1 0 5
+\del{
+@@ 438 24 0 1
+}
+@@ 439 4 0 6
+\delm{
+@@ 439 75 0 1
+}
+@@ 440 1 0 5
+\del{
+@@ 440 189 0 260
+}\fix{Finally, by an unconditional union bound with \eqref{eq:211-bad} (using $\eps=20\eps_{1/2}\le 0.004$), $\bbe,\bbf$ are 2-2-2 happy with probability at least $\P{\cE,(A_{-\bbe})_T=1,(B_{-\bbf})_T=0} - 2\eps \ge 0.0244 - 0.008 = 0.0164 > 0.01$ as desired.}
+=== probabilistic.tex 0d36389396d10967d5ba476e8858daa97f51abf70aba14d9de93445c8d3d1441 14097ae3f4a17bfefe3c2430843e14656735d275a7b03bb1bebaef3fa8917686
+@@ 133 1 0 676
+\fix{Since $k\ge 9$ and $\eps_{1/2}\ge 0$, we have $x(\delta^\uparrow(u))\ge 1/2 + 9\eps_{1/2}$, so we replace $k$ by $9$ for the rest of the proof.}\fixnote{fix:lem516-largek}{In Case~2 below, the inequality $(2k-1)\eps_{1/2}e^{-(2k-1)\eps_{1/2}} \ge (2k-2)\eps_{1/2}$ fails as an algebraic consequence of $1.2 \ge \EE{\nu}{X+Y} \ge 1+(2k-1)\eps_{1/2}$ whenever $k \ge 36$ at $\eps_{1/2}=0.0002$ (for example, $k=45$ gives $87.43 < 88$), because the proof omits showing that Case~2 forces $k \le 24$. Since $x(\delta^\uparrow(u))\ge 1/2 + k\eps_{1/2} \ge 1/2 + 9\eps_{1/2}$, replacing $k$ by $9$ at the start of the proof keeps $17e^{-17\eps_{1/2}} > 16 = 2k-2$ throughout.} 
+@@ 163 1 0 5
+\del{
+@@ 163 4 0 6
+\mbox{
+@@ 163 19 0 1
+}
+@@ 163 20 0 496
+}\fix{Since $X$ and $Y$ are Bernoulli sums with means $p\ge 0.5$, the inequality $1-t\le e^{-t}$ gives $\P{Z\ge 1} = 1-\prod_i (1-p_i) \ge 1-e^{-p} \ge 1-e^{-0.5}$, so}\fixnote{fix:lem516-lem222}{\cref{lem:SR>=} applies only to $k=\lceil p\rceil$, which equals $2$ (not $1$) when $\EE{\nu}{X}\in(1,1+\eps_\eta]$ or $\EE{\nu}{Y}\in(1,1.5]$. For any Bernoulli sum $Z=\sum_i B_i$ with mean $p\ge 0.5$, $\P{Z\ge 1} = 1-\prod_i(1-p_i)\ge 1-e^{-p}\ge 1-e^{-0.5}$ follows directly from $1-t\le e^{-t}$.}
+@@ 185 84 0 58
+\fix{\quad\text{(using $k=9$ and $\eps_{1/2}\le 0.0002$)}}
+@@ 312 33 0 6
+delm{\
+@@ 312 41 0 27
+}\fix{\eps_{1/1}+\eps_\eta}
+@@ 312 43 0 60
+\\
+	\fix{x(A)+x(C),\, x(B)+x(C)\leq 1+\eps_{1/1}+\eps_\eta,}
+@@ 313 33 2 19
+\fixmark{fix:eq25}
+
+@@ 316 1 0 796
+\fixnotetext{In Case~3 of \cref{def:abcdegpartitioning}, the sets $A,B,C$ are fixed and $x(B)=x(\delta(u))-x(A)-x(C)$. On a 5-vertex Held--Karp solution with $V=\{u_0,v_0,a,b_1,b_2\}$, $u=\{a,b_1,b_2\}$, $x^0(u_0,v_0)=1$, $x(u_0,a)=x(v_0,a)=(1-\eps_{1/1})/2$, $x(u_0,b_i)=x(v_0,b_i)=(1+\eps_{1/1})/4$, $x(a,b_i)=(1+\eps_{1/1})/2$, and $x(b_1,b_2)=1-\eps_{1/1}$, the cut $a$ is the unique minimal heavy descendant of $u$, so $a'=a$, $C=\emptyset$, and $x(B)=1+\eps_{1/1}>1+\eps_\eta$ (and with $x(\delta(u))=2+\eps_\eta$, $x(B)$ reaches $1+\eps_{1/1}+\eps_\eta$). Since $A,B,C$ partition $\delta(u)$ with $x(A),x(B)\ge 1-\eps_{1/1}$ and $x(\delta(u))\le 2+\eps_\eta$, we always have $x(A)+x(C)=x(\delta(u))-x(B)\le 1+\eps_{1/1}+\eps_\eta$ and symmetrically $x(B)+x(C)\le 1+\eps_{1/1}+\eps_\eta$.}
+
+@@ 354 1 0 591
+\fix{If $\eps_{1/2}\le 0.0005$, then}\fixnote{fix:lem523-eps12}{The statement omits an upper bound on $\eps_{1/2}$, whereas the proof invokes \cref{lem:crossingcorrelation} (which requires $|\PP{\nu}{\bbe_T}-1/2| < 1/1000$) and \cref{lem:<=1211good} ($\eps_{1/2}\le 0.001$). Because conditioning on $u,v,w$ being trees can shift marginals by up to $\frac32\eps_\eta$, even $\eps_{1/2}=0.001$ allows $\eps_{1/2}+\frac32\eps_\eta = 0.0010015 > 1/1000$. Requiring $\eps_{1/2}\le 0.0005$ keeps $\eps_{1/2}+\frac32\eps_\eta < 1/1000$, and every use in the paper has $\eps_{1/2}\le 0.0002$.} \del{
+@@ 354 6 0 1
+}
+@@ 436 75 0 82
+\fix{ (for pairwise distinct children $u,v,w\in\cA(S)$ of a degree cut $S\in\cH$)}
+@@ 438 54 0 655
+\fix{ (at threshold $p\le 0.005\eps_{1/2}^2$)}\fixnote{fix:lem527-hyp}{The proof applies the contrapositive of \cref{lem:<=1211good}, which guarantees 2-1-1 happiness probability at least $0.005\eps_{1/2}^2$ and therefore requires $p\le 0.005\eps_{1/2}^2$. For larger $p$ (for example, $p > 0.25$ on a 7-vertex Held--Karp perturbation of Figure~3), both $\bbe$ and $\bbf$ fail to be 2-1-1 good at threshold $p$ while $\P{\bbe,\bbf\text{ 2-2-2 happy}} < 0.002 < 0.01$. Making $p\le 0.005\eps_{1/2}^2$ and pairwise distinctness of $u,v,w\in\cA(S)$ explicit fixes the statement, and every use in the paper sets $p=0.005\eps_{1/2}^2$ by \eqref{eq:constants}.}
+@@ 444 37 0 30
+\fix{ and $S$ is a degree cut}
+@@ 444 138 0 6
+delm{\
+@@ 444 141 0 11
+}\fix{\leq}
+@@ 444 160 0 744
+\fixnote{fix:thm528-hyp}{Both hypotheses are needed for \cref{thm:probabilistic}. First, if $S$ is a polygon cut (for example, the triangle cut $S=\{a,b\}$ on a 4-vertex Held--Karp graph with $x(a,b)=1$), then all edges in $\delta^\rightarrow(v)$ are bottom edges, so none are bad and none are top edge bundles, falsifying (i)--(iii). Second, $p$ is a lower bound on happiness probabilities (\cref{dfn:211happygood,dfn:222happygood}), so reversing the inequality allows arbitrarily large $p$: on a 5-vertex Held--Karp graph with $x(v_i,v_j)=2/3$ ($1\le i<j\le 3$), there are no half edges and $\P{\text{2-1-1 happy}} \le 2/9$, so all three cases fail at $p=1/2$. Every call in \cref{sec:payment} has $S$ a degree cut and $p=0.005\eps_{1/2}^2$.}

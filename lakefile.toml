@@ -1,0 +1,61 @@
+name = "MetricTSPBelow3Over2"
+defaultTargets = ["MetricTSP"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+# The machine model and its program logic (https://github.com/mahdi-jfri/WordRam): separation
+# logic with time credits, the symbolic executor, the fast tactics, linear space, oracle
+# procedures, random bits and expected costs, and the standard library. Its library WordRAMCslib
+# relates the model to the word RAM of cslib-frontier (and through it to Turing machines). It is
+# on the same Lean and Mathlib as this project, and brings cslib-frontier 3edaa3e and cslib
+# 22b3963.
+[[require]]
+name = "wordram"
+git = "https://github.com/mahdi-jfri/WordRam.git"
+rev = "9807ba8397a431c7896e2528fe1852879f864113"
+
+# The library TSPGap of troyjlee/tcs-formalizations (Apache 2.0), on the branch lean-v4.36.0 of a
+# fork, which moves that repository to Lean v4.36.0. Used only for the proofs of cited results.
+[[require]]
+name = "TCSFormalizations"
+git = "https://github.com/mahdi-jfri/tcs-formalizations"
+rev = "de5f8b803154097eba0df93ef1b5318edfb684fb"
+
+# PaperLib of google-deepmind/formal-papers (Apache 2.0), at its tag `v4.36.0`: the ellipsoid
+# method for linear programs (`lpMinimize`, `computableInPolyTime_lpMinimize`), used to solve the
+# Held–Karp relaxation. Its package calls itself FormalPapers; it is required as PaperLib, the
+# name under which the blossom package below requires it. It brings TauCeti, which no module here
+# imports.
+[[require]]
+name = "PaperLib"
+git = "https://github.com/google-deepmind/formal-papers.git"
+rev = "73c76b4ba5589d4214cc55baeacc7d3984d29c86"
+
+# The formalization of arXiv 2002.10627 in google-deepmind/formal-papers-2020 (Apache 2.0): the
+# blossom algorithm for minimum cost perfect matching on multi-tape Turing machines
+# (`edmondsFinalState`, `cpt_edmondsFinalState`), used for the matching step of Algorithm 1.
+[[require]]
+name = "arxiv-2002-10627"
+git = "https://github.com/google-deepmind/formal-papers-2020.git"
+rev = "85224ec4eabfb66abfce50d46517a452a2ebff06"
+subDir = "arxiv/2002.10627"
+
+# Mathlib's release for Lean v4.36.0 (its tag `v4.36.0`). It comes last, so that Mathlib's own
+# versions of its dependencies are used, and its published build files apply.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+# The library. Its modules are `MetricTSP.*` and its namespace is `MetricTSP`. The root
+# `MetricTSP` imports the library. The library also has the comparator files and the checks, which
+# the root does not import: `MetricTSP.Comparator.Challenge` states the theorem without proof over
+# copies of the definitions, `MetricTSP.Comparator.Solution` proves it over the library's
+# definitions, and `MetricTSP.Checks.*` check the axioms of the library and the definitions of the
+# statement.
+[[lean_lib]]
+name = "MetricTSP"
+globs = ["MetricTSP", "MetricTSP.Comparator.+", "MetricTSP.Checks.+"]

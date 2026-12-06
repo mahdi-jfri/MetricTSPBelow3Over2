@@ -1,0 +1,126 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+# formalization.yaml (v0.4): https://github.com/mathlib-initiative/formalization.yaml
+
+version: "v0.4"
+
+project:
+  name: "A (slightly) improved approximation algorithm for metric TSP"
+  description: >-
+    A Lean 4 proof of Theorem 1.1 of Karlin, Klein and Oveis Gharan: for some absolute constant
+    epsilon > 10^(-36), there is a randomized algorithm that outputs a tour with expected cost at
+    most 3/2 - epsilon times the cost of the optimum solution. The algorithm is one Turing machine
+    of Mathlib that reads the instance and a string of random bits and runs in polynomial time on
+    every input. The proof shows that every run outputs a tour, and that the average cost over the
+    random strings is at most (3/2 - epsilon) times the optimum. Every result of the paper that the
+    proof uses is proved, and so is every result of another work that it cites, in this library or
+    in a library that it imports.
+  authors: ["Mahdi JafariRaviz"]
+  responsible_maintainers: ["Mahdi JafariRaviz"]
+  license: "Apache-2.0"
+
+sources:
+  - title: "A (Slightly) Improved Approximation Algorithm for Metric TSP"
+    authors: ["Anna R. Karlin", "Nathan Klein", "Shayan Oveis Gharan"]
+    id: "arXiv:2007.01409v6"
+    type: "paper"
+    location: "Theorem 1.1"
+    relationship: "formalizes"
+    author_endorsement: "not-contacted"
+    note: >-
+      Published in Operations Research 72(6), 2024. The formalization follows version 6 on arXiv.
+
+related_formalizations:
+  - id: "https://github.com/mahdi-jfri/WordRam"
+    relationship: "builds-on"
+    note: >-
+      The word RAM on which the Euler tour and the shortcut are written and proved, its program
+      logic, and its library WordRAMCslib, which translates its programs to the word RAM of
+      cslib-frontier.
+  - id: "https://github.com/cslib-community/cslib-frontier"
+    relationship: "builds-on"
+    note: >-
+      Multi-tape Turing machines, the rules for composing polynomial-time functions, the
+      compilation of word RAM programs to Turing machines, and the polynomial-time count of
+      weighted spanning trees.
+  - id: "https://github.com/troyjlee/tcs-formalizations"
+    relationship: "builds-on"
+    note: >-
+      The library TSPGap, from the branch lean-v4.36.0 of the fork
+      https://github.com/mahdi-jfri/tcs-formalizations, which moves the repository to Lean
+      v4.36.0. It is used for the proofs of cited results:
+      the spanning tree polytope, the O-join polytope, results on strongly Rayleigh
+      distributions, Newton's inequalities, sums of Bernoulli variables, limits of exponential
+      families, and Euler tours.
+  - id: "https://github.com/google-deepmind/formal-papers"
+    relationship: "builds-on"
+    note: >-
+      The ellipsoid method for linear programs (PaperLib, lpMinimize), which solves the
+      Held-Karp relaxation.
+  - id: "https://github.com/google-deepmind/formal-papers-2020"
+    relationship: "builds-on"
+    note: >-
+      The formalization of arXiv:2002.10627, for the blossom algorithm for minimum-cost perfect
+      matching (edmondsFinalState), which finds the matching of Algorithm 1.
+
+classification:
+  arxiv: ["cs.DS"]
+  msc2020: ["68W25", "90C27", "68W20"]
+
+status:
+  scope: >-
+    Theorem 1.1. Not Theorem 1.2 (path TSP), and not Theorem 1.3 (computing maximum entropy
+    distributions), which the paper cites; the algorithm here computes the weights with the
+    algorithm of [AGMOS10, Section 7], whose correctness and running time are proved.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "MetricTSP.theorem_1_1"
+      file: "MetricTSP/Comparator/Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+automation:
+  methods:
+    - method: "agent"
+  notes: >-
+    AI agents wrote all of the Lean code, under the direction of the author. This includes the
+    statement (MetricTSP/Statement/Main.lean). AI agents also wrote the list of corrections and
+    the patch that makes the corrected copy of the paper.
+
+fidelity:
+  divergences: >-
+    The paper's distances are nonnegative reals. The statement's are natural numbers, to which
+    rational distances reduce by scaling. A randomized algorithm is read as a Turing machine of
+    Mathlib that reads the instance and n^k random bits, runs in polynomial time on every input,
+    and outputs a tour on every run. The expected cost is the average over the random strings.
+    The output is a Hamiltonian cycle, which the paper obtains by shortcutting an Euler tour of
+    its output, as its first footnote says. The algorithm takes an optimal solution of the
+    Held-Karp relaxation of polynomial bit size instead of an extreme point. It samples the tree
+    from a distribution close to the lambda-uniform distribution in total variation, as a machine
+    with fair random bits and a fixed time bound must. The proofs correct the paper in 53 places,
+    listed in corrections/paper.md: 14 results that are false as written or leave out a hypothesis
+    they need, 1 step of Algorithm 1 that fails as written, 20 steps of proofs that do not follow
+    as written, 7 steps that fail in a corner case, 1 case that a proof leaves out, and 10
+    misprints. None of them changes the theorem.
+    paper/build.sh builds a copy of the paper with each correction made in place, from its LaTeX
+    source on arXiv and the patch paper/corrections.patch.
+
+review:
+  status: "self-assessed"
+  reviewers: ["Mahdi JafariRaviz"]
+  notes: >-
+    The author checked by hand that the statement matches Theorem 1.1 of the paper, with the
+    differences listed under fidelity. This is the file that MetricTSP/Comparator/Challenge.lean
+    repeats, MetricTSP/Statement/Main.lean, which uses only Mathlib. The proofs were not read by
+    hand. Lean's kernel checks every proof, so the trust in the result rests on the statement, not
+    on how the proofs were written. No other person has reviewed the formalization.
+
+alignment:
+  namespace: "MetricTSP"
+  statements:
+    - source: "Theorem 1.1"
+      lean: "MetricTSP.theorem_1_1"
+      module: "MetricTSP/Comparator/Solution.lean"
+      status: "proved"
