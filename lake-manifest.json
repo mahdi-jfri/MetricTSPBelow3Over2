@@ -39,27 +39,21 @@
    "configFile": "lakefile.toml"
   },
   {
-   "url": "https://github.com/google-deepmind/formal-papers.git",
-   "type": "git",
-   "subDir": null,
+   "type": "path",
    "scope": "",
-   "rev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86",
    "name": "PaperLib",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "73c76b4ba5589d4214cc55baeacc7d3984d29c86",
    "inherited": false,
+   "dir": "vendor/PaperLib",
    "configFile": "lakefile.toml"
   },
   {
-   "url": "https://github.com/google-deepmind/formal-papers-2020.git",
-   "type": "git",
-   "subDir": "arxiv/2002.10627",
+   "type": "path",
    "scope": "",
-   "rev": "85224ec4eabfb66abfce50d46517a452a2ebff06",
    "name": "«arxiv-2002-10627»",
    "manifestFile": "lake-manifest.json",
-   "inputRev": "85224ec4eabfb66abfce50d46517a452a2ebff06",
    "inherited": false,
+   "dir": "vendor/arxiv-2002-10627",
    "configFile": "lakefile.toml"
   },
   {
@@ -179,18 +173,6 @@
    "name": "cslib",
    "manifestFile": "lake-manifest.json",
    "inputRev": "22b39634cb3dc80d829683ad1f65c5680b722309",
-   "inherited": true,
-   "configFile": "lakefile.toml"
-  },
-  {
-   "url": "https://github.com/TauCetiProject/TauCeti",
-   "type": "git",
-   "subDir": null,
-   "scope": "",
-   "rev": "d91980bdc255e6e50506be147ad9bcb88eb9fcc0",
-   "name": "TauCeti",
-   "manifestFile": "lake-manifest.json",
-   "inputRev": "v4.36.0",
    "inherited": true,
    "configFile": "lakefile.toml"
   }

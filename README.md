@@ -111,7 +111,8 @@ Section 1.1:
    program solves an equivalent linear program of polynomial size, with one flow for each city
    ([`MetricTSP/Algorithm/HeldKarpLP.lean`](MetricTSP/Algorithm/HeldKarpLP.lean)), by the
    ellipsoid method of [formal-papers](https://github.com/google-deepmind/formal-papers)
-   (`lpMinimize`).
+   (`lpMinimize`). The five modules of formal-papers that it uses are copied, unchanged, in
+   [`vendor/PaperLib`](vendor/README.md).
 2. Split city `0` into `u₀` and `v₀`, joined by the edge `e₀`, as Section 1.1 does.
 3. Compute weights `λ` with the multiplicative-update algorithm of [AGMOS10, Section 7], on weights
    that are rounded after each step
@@ -121,7 +122,8 @@ Section 1.1:
    ([`MetricTSP/Algorithm/Sample.lean`](MetricTSP/Algorithm/Sample.lean)).
 5. Find a minimum-cost perfect matching `M` on the odd-degree vertices of `T`, by the blossom
    algorithm of [formal-papers-2020](https://github.com/google-deepmind/formal-papers-2020)
-   (`edmondsFinalState`).
+   (`edmondsFinalState`). Its package is copied, unchanged, in
+   [`vendor/arxiv-2002-10627`](vendor/README.md).
 6. Walk an Euler tour of `T ∪ M`, shortcut it to a Hamiltonian cycle, and remove `v₀`.
 
 With fewer than three cities, every tour is optimal, and the algorithm returns `0, …, n - 1`.
@@ -267,9 +269,9 @@ lake exe cache get
 lake build
 ```
 
-The other packages (WordRAM, cslib-frontier, cslib, TSPGap, formal-papers and formal-papers-2020)
-are built from source, which takes a few minutes on a machine with many cores. In this library,
-the build prints one expected `sorry` warning, for the statement of
+The other packages (WordRAM, cslib-frontier, cslib, TSPGap, and the copies of formal-papers and
+formal-papers-2020 in `vendor/`) are built from source, which takes a few minutes on a machine
+with many cores. In this library, the build prints one expected `sorry` warning, for the statement of
 `MetricTSP/Comparator/Challenge.lean`. TSPGap prints many linter and deprecation warnings of
 Mathlib v4.36.0, because it was written for an earlier Mathlib.
 
@@ -304,5 +306,8 @@ Lean's own kernel accept it (about 9 minutes and 1.7 GB of memory).
 The paper is by A. R. Karlin, N. Klein and S. Oveis Gharan, who hold its copyright. Its arXiv
 license lets only arXiv distribute it, so this repository does not contain it, and
 `paper/build.sh` downloads it from arXiv. `paper/corrections.patch` holds only the text that the
-corrections insert. It gives the text that they delete by its length, not its words. This
+corrections insert. It gives the text that they delete by its length, not its words. The packages
+in `vendor/` are copied from formal-papers and formal-papers-2020 and keep their licenses
+([`vendor/PaperLib/LICENSE`](vendor/PaperLib/LICENSE),
+[`vendor/arxiv-2002-10627/LICENSE`](vendor/arxiv-2002-10627/LICENSE)). The rest of this
 repository, including the patch, is licensed under [Apache-2.0](LICENSE).

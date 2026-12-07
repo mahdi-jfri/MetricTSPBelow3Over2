@@ -1,0 +1,40 @@
+# Five modules of PaperLib, from google-deepmind/formal-papers at 73c76b4ba5589d4214cc55baeacc7d3984d29c86
+# (Apache 2.0, see LICENSE), copied unchanged: the ellipsoid method for linear programs. The
+# options and requirements are those of the upstream lakefile, without TauCeti, which these
+# modules do not import.
+name = "PaperLib"
+platformIndependent = true
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+warn.sorry = true
+warningAsError = true
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.sorryStatement = true
+weak.linter.structurePropField = true
+weak.linter.style.header = false
+weak.linter.style.longFile = 1500
+weak.linter.style.longFileDefValue = 1500
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "v4.36.0"
+
+[[require]]
+name = "cslib"
+git = "https://github.com/leanprover/cslib"
+rev = "v4.36.0"
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier.git"
+rev = "release-v4.36.0"
+
+[[lean_lib]]
+name = "PaperLib"
+globs = ["PaperLib.+"]

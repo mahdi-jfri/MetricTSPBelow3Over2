@@ -55,12 +55,14 @@ related_formalizations:
     relationship: "builds-on"
     note: >-
       The ellipsoid method for linear programs (PaperLib, lpMinimize), which solves the
-      Held-Karp relaxation.
+      Held-Karp relaxation. The five modules of PaperLib that the proof uses are copied, unchanged
+      from commit 73c76b4, in vendor/PaperLib.
   - id: "https://github.com/google-deepmind/formal-papers-2020"
     relationship: "builds-on"
     note: >-
       The formalization of arXiv:2002.10627, for the blossom algorithm for minimum-cost perfect
-      matching (edmondsFinalState), which finds the matching of Algorithm 1.
+      matching (edmondsFinalState), which finds the matching of Algorithm 1. Its package, the
+      directory arxiv/2002.10627 at commit 85224ec, is copied unchanged in vendor/arxiv-2002-10627.
 
 classification:
   arxiv: ["cs.DS"]
